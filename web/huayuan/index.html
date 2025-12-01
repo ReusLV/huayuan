@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华源桶装水网上商城</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 设置 Tailwind 配置，使用 Inter 字体并定义配色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'water-blue': '#4A90E2', // 清新的水蓝色
+                        'water-light': '#F0F8FF', // 接近白色的浅蓝色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- 头部导航栏 -->
+    <header class="site-header sticky top-0 z-10 shadow-lg">
+        <div class="max-w-7xl mx-auto p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex-shrink-0">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">💧 华源桶装水商城</h1>
+                <p class="text-water-light/80 text-xs md:text-sm">当前为展示模式，暂不开放下单。</p>
+            </div>
+
+            <!-- 移动端控制按钮 -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="theme-toggle-mobile" class="theme-toggle w-9 h-9 text-sm" aria-label="切换主题">☀️</button>
+                <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-white/10 text-white transition-colors" aria-label="打开菜单">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 导航菜单与桌面端控制 -->
+            <div id="nav-container" class="hidden w-full md:flex md:w-auto md:items-center md:gap-6">
+                <nav class="flex flex-col md:flex-row gap-2 md:gap-6 text-sm font-semibold tracking-wide uppercase mt-4 md:mt-0 pb-4 md:pb-0 border-t md:border-t-0 border-white/10 pt-4 md:pt-0">
+                    <a href="#products" class="nav-link block py-2 md:py-0">产品</a>
+                    <a href="#tickets" class="nav-link block py-2 md:py-0">水票</a>
+                    <a href="#stats" class="nav-link block py-2 md:py-0">亮点</a>
+                    <a href="#about" class="nav-link block py-2 md:py-0">关于我们</a>
+                    <a href="#quality" class="nav-link block py-2 md:py-0">水质</a>
+                    <a href="#process" class="nav-link block py-2 md:py-0">流程</a>
+                    <a href="#testimonials" class="nav-link block py-2 md:py-0">客户</a>
+                    <a href="#faq" class="nav-link block py-2 md:py-0">FAQ</a>
+                    <a href="#resources" class="nav-link block py-2 md:py-0">资料</a>
+                    <a href="#contact" class="nav-link block py-2 md:py-0">联系</a>
+                </nav>
+                <div class="hidden md:block pl-4 border-l border-white/20">
+                    <button id="theme-toggle-desktop" class="theme-toggle" aria-label="切换主题">☀️</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-16">
+        <section id="products" class="fade-section">
+            <div class="mb-10 text-center bg-white/80 rounded-2xl p-6 shadow">
+                <h2 class="text-3xl font-semibold text-gray-800 mb-3">精选饮用水</h2>
+                <p class="text-gray-600">平台正在升级，仅供展示浏览，如需购买请联系在线客服或线下营业厅。</p>
+            </div>
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 产品卡片将由 JavaScript 渲染到这里 -->
+            </div>
+        </section>
+
+        <section id="tickets" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center mb-10">
+                <span class="badge">Water Tickets</span>
+                <h2 class="section-heading mt-4">水票预订与价格</h2>
+                <p class="section-subtitle">水票：先买票，配送上门时直接凭票收货，无需现场支付，方便快捷。</p>
+            </div>
+            <div id="ticket-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 水票列表将由 JavaScript 渲染 -->
+            </div>
+            <div class="mt-8 p-4 bg-water-light/50 rounded-lg text-center text-gray-600 text-sm">
+                <p>💡 提示：企业客户或大批量采购（100张以上）请直接联系客服申请专属优惠。</p>
+            </div>
+        </section>
+
+        <section id="stats" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Key Metrics</span>
+                <h2 class="section-heading mt-4">华源水务在路上</h2>
+                <p class="section-subtitle">通过全国化部署、实时调度系统与专业服务团队，保证家庭与企业都能及时喝到安全好水。</p>
+            </div>
+            <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10"></div>
+        </section>
+
+        <section id="about" class="bg-white rounded-2xl shadow-xl p-8 grid gap-6 md:grid-cols-2 fade-section">
+            <div>
+                <p class="text-sm font-semibold text-water-blue uppercase tracking-widest">About Huayuan</p>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">30 年专注饮用水配送与零售</h2>
+                <p class="text-gray-600 mt-4 leading-relaxed">
+                    鹤山市华源贸易有限公司成立于1994年11月29日，是鹤山市华山泉食品饮料有限公司“华山泉”系列瓶装水的专业经销商。
+                    自创立以来，公司专注为鹤山市广大家庭及企事业单位提供高品质瓶装水销售与配送服务，累计销售配送华山泉产品超过40万吨，深受客户信赖与好评。
+                </p>
+            </div>
+            <div class="space-y-4 bg-water-light/70 rounded-xl p-6">
+                <p class="text-lg font-semibold text-gray-800">核心优势</p>
+                <ul class="space-y-3 text-gray-600">
+                    <li>· 30年零投诉，连续20年“守合同重信用”</li>
+                    <li>· 覆盖鹤山十镇街，30+ 分销网点</li>
+                    <li>· 庞大车队，接单后一小时内送达</li>
+                    <li>· 华山泉深岩层水源，富含偏硅酸 (≥25mg/L)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="quality" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Water Quality</span>
+                <h2 class="section-heading mt-4">水质指标实时公开</h2>
+                <p class="section-subtitle">依据国家《生活饮用水卫生标准》与 WHO 建议值，每批次出厂前均通过 36 项理化指标检测。</p>
+            </div>
+            <div class="mt-10 grid gap-10 md:grid-cols-2">
+                <div class="space-y-4 text-gray-600">
+                    <p>现场水样在 IoT 实验室内完成检测，并同步上传至云端。用户可扫描桶身二维码回溯水源地、灌装线、检测人员与时间。</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>每 4 小时抽检生产线，异常自动锁桶。</li>
+                        <li>合作第三方实验室每季度复检关键项目。</li>
+                        <li>企业客户可预约专属水质巡检报告。</li>
+                    </ul>
+                    <a href="#resources" class="inline-flex items-center gap-2 text-water-blue font-semibold">查看检测报告合集 →</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="quality-table text-sm">
+                        <thead>
+                            <tr>
+                                <th>指标</th>
+                                <th>华源实测值</th>
+                                <th>国标限值</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quality-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Service Flow</span>
+                <h2 class="section-heading mt-4">下单至送达的每一步</h2>
+                <p class="section-subtitle">华源自研调度系统串联水源、工厂、仓配与回桶，对用户透明可视。</p>
+            </div>
+            <div id="process-grid" class="process-grid mt-12"></div>
+        </section>
+
+        <section id="network" class="grid gap-8 md:grid-cols-2 fade-section">
+            <div class="map-card">
+                <img src="images/微信图片_20210610150805.jpg" alt="华源水业门店实景" class="object-cover w-full h-full">
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-8 space-y-6">
+                <div>
+                    <span class="badge">Team & Network</span>
+                    <h2 class="section-heading mt-4">全国 30+ 城市仓配团队</h2>
+                    <p class="section-subtitle text-left">区域运营中心负责质量巡检、应急调度和客户培训，保障企业连续供水。</p>
+                </div>
+                <div id="team-grid" class="team-grid"></div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Client Stories</span>
+                <h2 class="section-heading mt-4">他们为什么选择华源</h2>
+                <p class="section-subtitle">覆盖企事业单位、园区、住宅社区及公共空间的典型案例，展示不同场景的饮水方案。</p>
+            </div>
+            <div id="testimonial-list" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10"></div>
+        </section>
+
+        <section id="calculator" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Planner</span>
+                <h2 class="section-heading mt-4">智能计算每日桶数</h2>
+                <p class="section-subtitle">输入人数和饮水习惯，快速估算家庭或办公室每天需要准备的桶装水数量。</p>
+            </div>
+            <div class="mt-10">
+                <form id="consumption-form" class="calculator-card fade-section">
+                    <div class="calculator-grid">
+                        <div class="input-group">
+                            <label for="people-count">饮水人数</label>
+                            <input type="number" id="people-count" min="1" value="3" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="water-intake">人均每日饮水量 (升)</label>
+                            <input type="number" id="water-intake" min="1" step="0.1" value="2.0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="weekdays">每周配送次数</label>
+                            <select id="weekdays">
+                                <option value="1">每周 1 次</option>
+                                <option value="2" selected>每周 2 次</option>
+                                <option value="3">每周 3 次</option>
+                                <option value="5">工作日每天</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit">计算建议</button>
+                    <div id="calculator-result" class="calculator-result mt-6">
+                        输入数据后可得到建议桶数与服务提醒。
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="faq" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">FAQ</span>
+                <h2 class="section-heading mt-4">常见问题</h2>
+                <p class="section-subtitle">关于押金、配送、回桶、开票等问题都能在这里找到答案。</p>
+            </div>
+            <div id="faq-list" class="mt-10"></div>
+        </section>
+
+        <section id="resources" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center">
+                <span class="badge">Downloads</span>
+                <h2 class="section-heading mt-4">资料下载与工具</h2>
+                <p class="section-subtitle">一键获取水质报告、企业采购指南、售后流程及培训资料。</p>
+            </div>
+            <div id="resource-list" class="grid gap-6 md:grid-cols-2 mt-10"></div>
+        </section>
+
+        <section id="contact" class="bg-white rounded-2xl shadow-xl p-8 fade-section">
+            <div class="text-center mb-8">
+                <p class="text-sm font-semibold text-water-blue uppercase tracking-widest">Contact</p>
+                <h2 class="text-3xl font-bold text-gray-900 mt-2">需要饮水方案？联系我们</h2>
+                <p class="text-gray-600 mt-3">客服为您提供在线咨询、企业定制方案预约与水质报告下载。</p>
+            </div>
+            <div class="grid gap-6 md:grid-cols-3 text-gray-700">
+                <div class="contact-card bg-water-light/70 rounded-xl p-5 fade-section">
+                    <p class="text-sm font-semibold text-gray-500 uppercase">客服热线</p>
+                    <p class="text-2xl font-bold text-water-blue mt-2">0750-8811111</p>
+                    <p class="text-sm text-gray-500 mt-1">周一至周日 08:00 - 18:00</p>
+                </div>
+                <div class="contact-card bg-water-light/70 rounded-xl p-5 fade-section">
+                    <p class="text-sm font-semibold text-gray-500 uppercase">企业邮箱</p>
+                    <p class="text-lg font-semibold mt-2">525250125@qq.com</p>
+                    <p class="text-sm text-gray-500 mt-1">提交需求我们 1 个工作日内响应</p>
+                </div>
+                <div class="contact-card bg-water-light/70 rounded-xl p-5 fade-section">
+                    <p class="text-sm font-semibold text-gray-500 uppercase">门店地址</p>
+                    <p class="text-lg font-semibold mt-2">鹤山市沙坪街道新升苑18号</p>
+                    <p class="text-sm text-gray-500 mt-1">欢迎预约参观生产线与实验室</p>
+                </div>
+            </div>
+            <div class="mt-10 bg-water-light/60 rounded-2xl p-6 grid gap-4 md:grid-cols-2">
+                <div>
+                    <p class="text-sm text-gray-500 uppercase">实时客服群</p>
+                    <p class="text-2xl font-semibold mt-1 text-water-blue">微信 </p>
+                    <p class="text-sm text-gray-500 mt-1">迅速响应企业客户运维需求</p>
+                </div>
+                <div class="flex items-center gap-4 flex-wrap">
+                    <a href="images/2025年最新价目表.xlsx" class="px-4 py-2 rounded-full border border-water-blue text-water-blue font-semibold hover:bg-water-blue hover:text-white transition-colors">下载最新价目表</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between text-sm">
+            <span>© <span id="current-year"></span> 华源水业 · 专注健康饮水</span>
+            <span>热线：0750-8811111 · 525250125@qq.com</span>
+        </div>
+    </footer>
+
+    <!-- 图片查看器模态框 -->
+    <div id="image-lightbox" class="lightbox hidden" aria-hidden="true">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="关闭预览">×</button>
+            <img id="lightbox-img" src="" alt="商品大图预览">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
