@@ -100,10 +100,10 @@ function renderTickets() {
 function renderStats() {
     if (!statsGridEl) return;
     const stats = [
-        { label: '分销网点', value: 30, suffix: '+', desc: '覆盖鹤山市十个镇街' },
+        { label: '服务家庭', value: 20000, suffix: '+', desc: '鹤山及周边地区信赖之选' },
         { label: '累计配送 (万吨)', value: 40, suffix: '+', desc: '30年服务品质见证' },
         { label: '配送承诺', value: 1, suffix: 'h', desc: '一小时内送达终端' },
-        { label: '零投诉记录', value: 30, suffix: '年', desc: '连续20年守合同重信用' }
+        { label: '诚信经营', value: 23, suffix: '年', desc: '自2002年起守合同重信用' }
     ];
 
     statsGridEl.innerHTML = stats.map((stat, idx) => `
@@ -151,10 +151,10 @@ function animateStats() {
 function renderQualityTable() {
     if (!qualityTableBody) return;
     const rows = [
-        { metric: '偏硅酸 (矿泉水特征指标)', value: '55.5 mg/L', limit: '≥ 25 mg/L' },
-        { metric: '色度', value: '< 5 度', limit: '< 10 度' },
-        { metric: '溴酸盐', value: '0.005 mg/L', limit: '≤ 0.01 mg/L' },
-        { metric: '菌落总数', value: '< 1 CFU/mL', limit: '-' },
+        { metric: '偏硅酸 (黄金元素)', value: '35-70 mg/L', limit: '≥ 25 mg/L' },
+        { metric: 'PH 值 (天然弱碱性)', value: '7.0 - 8.0', limit: '6.5 - 8.5' },
+        { metric: '溶解性总固体', value: '200 - 400 mg/L', limit: '≤ 1000 mg/L' },
+        { metric: '菌落总数', value: '未检出', limit: '< 100 CFU/mL' },
         { metric: '铜绿假单胞菌', value: '未检出', limit: '0 CFU/250mL' }
     ];
 
@@ -171,9 +171,9 @@ function renderProcess() {
     if (!processGridEl) return;
     const steps = [
         { title: '下单/需求收集', desc: '在线提交或客服协助登记，系统生成需求单。' },
-        { title: '调度与灌装', desc: '匹配最近水源工厂，完成净化、灌装与激光刻码。' },
-        { title: '仓配与路线规划', desc: '算法结合实时路况推送最佳路线并通知客户。' },
-        { title: '送达与回桶', desc: '配送师傅拍照确认，空桶回收入库消毒。' }
+        { title: '每日鲜水入库', desc: '每日从各大品牌水厂直运新鲜水源至仓库，确保日期新鲜。' },
+        { title: '极速响应配送', desc: '接单后仓库直接出货，结合实时路况规划路线，快速送达。' },
+        { title: '送达与回桶', desc: '配送师傅送货上门，同时回收空桶，让您省心省力。' }
     ];
 
     processGridEl.innerHTML = steps.map((step, index) => `
@@ -208,10 +208,10 @@ function renderTestimonials() {
 function renderTeam() {
     if (!teamGridEl) return;
     const team = [
-        { name: '袁乐', role: '全国运营负责人', desc: '负责调度体系与安全审核' },
-        { name: 'Sarah Liu', role: '水质实验室主任', desc: '把控 36 项指标与报告发布' },
-        { name: '陈晨', role: '客户成功总监', desc: '企业客户入驻与续约' },
-        { name: '赵斌', role: '华东区域仓配经理', desc: '仓储、配送与回桶管理' }
+        { name: '冯丁玲', role: '全国运营负责人', desc: '负责调度体系与安全审核' },
+        { name: '李文珊', role: '水质实验室主任', desc: '把控 36 项指标与报告发布' },
+        { name: '麦卓文', role: '客户成功总监', desc: '企业客户入驻与续约' },
+        { name: '冯笑坤', role: '华东区域仓配经理', desc: '仓储、配送与回桶管理' }
     ];
 
     teamGridEl.innerHTML = team.map(member => `
@@ -229,7 +229,14 @@ function renderFAQ() {
         { question: '桶押金如何计算？', answer: '首次配送会收取每桶 30 元押金，可在退桶并确认无损后原路退回。' },
         { question: '配送多久可以到？', answer: '核心城市 2 小时极速达，其他城市 4-12 小时，具体取决于下单时间与区域。' },
         { question: '如何开具发票？', answer: '企业客户可在企业中心上传开票信息，系统会自动生成电子发票并邮件推送。' },
-        { question: '空桶如何回收？', answer: '配送师傅会在送新桶时一并回收旧桶，也可预约集中回收日。' }
+        { question: '空桶如何回收？', answer: '配送师傅会在送新桶时一并回收旧桶，也可预约集中回收日。' },
+        { question: '什么是“日落原则”？', answer: '这是华源的服务承诺：所有在工作时间内接到的客户需求或投诉，我们承诺在当天日落前（下班前）给予答复或解决，绝不推诿。' },
+        { question: '桶装水的保质期是多久？', answer: '未开封状态下保质期通常为 3 个月。开封后建议在 1-2 周内饮用完毕，避免细菌滋生，保证最佳口感。' },
+        { question: '饮水机需要定期清洗吗？', answer: '建议每 3-6 个月深度清洗消毒一次。长期不洗容易滋生细菌。我们提供专业的上门清洗服务，可联系客服预约。' },
+        { question: '节假日是否正常配送？', answer: '我们全年无休，春节等法定节假日也安排值班配送，但时效可能略有调整，建议提前储备或预约。' },
+        { question: '支持哪些支付方式？', answer: '支持微信支付、支付宝在线支付。企业客户支持对公转账，长期签约客户可申请月结服务。' },
+        { question: '订水有起送数量限制吗？', answer: '市区范围内通常 1 桶起送。偏远园区或高楼层无电梯情况，建议 2 桶起送或咨询客服确认配送费标准。' },
+        { question: '公司是否正规？', answer: '华源贸易有限公司成立于1994年，注册资本50万元，是合法注册的有限责任公司。自2002年起连续获评“守合同重信用”企业，所有经营资质齐全，请放心选购。' }
     ];
 
     faqListEl.innerHTML = faqItems.map((item, idx) => `
