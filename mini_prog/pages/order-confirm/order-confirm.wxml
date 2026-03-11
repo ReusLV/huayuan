@@ -1,0 +1,118 @@
+<!--pages/order-confirm/order-confirm.wxml — 确认订单-->
+<view class="page-order {{darkMode ? 'dark' : ''}}">
+  <view class="order-header">
+    <text class="order-title">📋 确认订单</text>
+    <text class="order-tip">确认信息后提交，配送员上门时付款</text>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="address-section card" bindtap="chooseAddress">
+    <view class="address-content" wx:if="{{selectedAddress}}">
+      <view class="addr-row">
+        <text class="addr-name">{{selectedAddress.name}}</text>
+        <text class="addr-phone">{{selectedAddress.phone}}</text>
+      </view>
+      <text class="addr-detail">{{selectedAddress.address}}</text>
+    </view>
+    <view class="address-empty" wx:else>
+      <text class="empty-addr-icon">📍</text>
+      <text>点击选择收货地址</text>
+    </view>
+    <text class="addr-arrow">›</text>
+  </view>
+
+  <!-- 配送时段 -->
+  <view class="slot-section card">
+    <text class="slot-label">配送时段</text>
+    <view class="slot-list">
+      <view class="slot-chip {{slotIndex === index ? 'active' : ''}}"
+            wx:for="{{deliverySlots}}" wx:key="index"
+            bindtap="selectSlot" data-index="{{index}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="order-items">
+    <view class="order-item" wx:for="{{cartItems}}" wx:key="id">
+      <image class="order-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="order-item-info">
+        <text class="order-item-name">{{item.name}}</text>
+        <view class="order-item-bottom">
+          <text class="price">¥{{item.price}}</text>
+          <text class="order-qty">×{{item.quantity}}</text>
+        </view>
+      </view>
+      <text class="order-subtotal price">¥{{item.subtotal}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="remark-card card">
+    <text class="remark-label">备注信息</text>
+    <textarea class="remark-input" placeholder="选填：楼层、放门口等" value="{{remark}}" bindinput="onRemarkInput" maxlength="200" />
+  </view>
+
+  <!-- 订单汇总 -->
+  <view class="summary-card card">
+    <view class="summary-row">
+      <text>商品数量</text>
+      <text>{{totalCount}} 件</text>
+    </view>
+    <view class="summary-row">
+      <text>商品合计</text>
+      <text>¥{{productTotal}}</text>
+    </view>
+    <view class="summary-row">
+      <text>配送费 <text class="cod-hint">(距离: {{distance}}km)</text></text>
+      <text wx:if="{{deliveryFee === 0}}">免费</text>
+      <text wx:else>+¥{{deliveryFee}}</text>
+    </view>
+    <view class="summary-row" wx:if="{{floorFee > 0}}">
+      <text>楼层费</text>
+      <text>+¥{{floorFee}}</text>
+    </view>
+    <view class="summary-row" bindtap="chooseCoupon">
+      <text>优惠券</text>
+      <view class="picker-value">
+        <text wx:if="{{selectedCoupon}}">-¥{{selectedCoupon.discount}}</text>
+        <text wx:else style="color: #666;">点击选择</text>
+        <text class="addr-arrow" style="margin-left: 10rpx;">›</text>
+      </view>
+    </view>
+    <view class="summary-row" bindtap="choosePaymentMethod">
+      <text>付款方式</text>
+      <view class="picker-value">
+        <text class="cod-tag" wx:if="{{payMethod === 'cod'}}">到付（配送时付款）</text>
+        <text class="cod-tag wxpay-tag" wx:else>微信支付</text>
+        <text class="addr-arrow" style="margin-left: 10rpx;">›</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="summary-row total-row">
+      <text class="total-label">合计应付</text>
+      <text class="price price-large">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="cod-notice card" wx:if="{{payMethod === 'cod'}}">
+    <text class="cod-notice-icon">💡</text>
+    <view class="cod-notice-content">
+      <text class="cod-notice-title">货到付款</text>
+      <text class="cod-notice-text">配送员上门送水时收取货款，支持现金或当面微信转账。如需帮助请致电客服 0750-8811111</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-bar safe-bottom order-bar">
+    <view class="bar-left">
+      <text class="bar-label">合计：</text>
+      <text class="price price-large">¥{{totalPrice}}</text>
+    </view>
+    <button class="btn-primary bar-btn" bindtap="submitOrder">{{payMethod === 'wxpay' ? '去支付' : '提交订单'}}</button>
+  </view>
+
+  <view style="height: 160rpx;"></view>
+</view>

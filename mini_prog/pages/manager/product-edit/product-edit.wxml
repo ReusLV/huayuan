@@ -1,0 +1,49 @@
+<!--pages/manager/product-edit/product-edit.wxml-->
+<view class="page-product-edit {{darkMode ? 'dark' : ''}}">
+  <view class="form-container">
+    <view class="form-group">
+      <view class="form-label">商品名称</view>
+      <input class="form-input" placeholder="请输入商品名称 (如：鼎湖山泉)" value="{{name}}" bindinput="onInput" data-field="name" />
+    </view>
+    
+    <view class="form-group">
+      <view class="form-label">商品分类</view>
+      <picker bindchange="onCategoryChange" value="{{catIndex}}" range="{{categories}}" range-key="label">
+        <view class="picker-value">
+          <text>{{categories[catIndex].label}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">现价 (¥)</view>
+      <input class="form-input" type="digit" placeholder="例如：18.00" value="{{price}}" bindinput="onInput" data-field="price" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">原价 (可为空)</view>
+      <input class="form-input" type="digit" placeholder="例如：20.00" value="{{originalPrice}}" bindinput="onInput" data-field="originalPrice" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">规格</view>
+      <input class="form-input" placeholder="例如：18.9L/桶" value="{{volume}}" bindinput="onInput" data-field="volume" />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">商品主图</view>
+      <view class="image-uploader">
+        <image class="preview-img" wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFill" bindtap="chooseImage"></image>
+        <view class="upload-btn" wx:else bindtap="chooseImage">
+          <text class="upload-icon">+</text>
+        </view>
+      </view>
+      <text class="upload-tip">点击上传或更换图片</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar safe-bottom">
+    <button class="btn-primary flex-1" bindtap="saveProduct">保存上架</button>
+  </view>
+</view>

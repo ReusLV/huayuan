@@ -1,0 +1,228 @@
+/* pages/calculator/calculator.wxss */
+
+.page-calc {
+  padding: 24rpx;
+  padding-bottom: 60rpx;
+}
+
+.calc-header {
+  text-align: center;
+  margin-bottom: 32rpx;
+  padding: 16rpx 0;
+}
+
+/* Scene chips */
+.scene-section {
+  margin-bottom: 24rpx;
+}
+
+.scene-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 16rpx;
+}
+
+.scene-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.scene-chip {
+  padding: 14rpx 24rpx;
+  background: var(--bg-card);
+  border-radius: 100rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+  border: 2rpx solid transparent;
+}
+
+.scene-chip.active {
+  background: rgba(74,144,226,0.1);
+  color: #4A90E2;
+  border-color: rgba(74,144,226,0.3);
+}
+
+/* Form */
+.calc-form {
+  padding: 32rpx;
+  border-radius: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.form-group {
+  flex: 1;
+}
+
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: var(--water-light);
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+.form-picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  background: var(--water-light);
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-btn {
+  width: 100%;
+  margin-top: 16rpx;
+}
+
+/* Results */
+.result-section {
+  margin-top: 8rpx;
+}
+
+.result-product {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  background: rgba(74,144,226,0.05);
+  border: 2rpx solid rgba(74,144,226,0.1);
+}
+
+.result-img {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.result-tag {
+  display: block;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.result-product-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4rpx;
+}
+
+.result-grid {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.result-card {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.highlight-card {
+  background: rgba(74,144,226,0.1);
+  border: 2rpx solid rgba(74,144,226,0.15);
+}
+
+.result-label {
+  display: block;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8rpx;
+}
+
+.result-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #4A90E2;
+}
+
+.result-unit {
+  font-size: 22rpx;
+  font-weight: 400;
+  margin-left: 4rpx;
+}
+
+/* Analysis */
+.analysis-card {
+  padding: 28rpx;
+  border-radius: 20rpx;
+  background: rgba(74,144,226,0.03);
+  border: 2rpx dashed rgba(74,144,226,0.2);
+}
+
+.analysis-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #4A90E2;
+  margin-bottom: 20rpx;
+}
+
+.analysis-item {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  align-items: flex-start;
+}
+
+.analysis-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.analysis-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Empty hint */
+.empty-hint {
+  text-align: center;
+  padding: 80rpx 48rpx;
+  color: #ccc;
+  font-size: 28rpx;
+  font-style: italic;
+}

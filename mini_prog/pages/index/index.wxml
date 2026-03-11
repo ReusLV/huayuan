@@ -1,0 +1,118 @@
+<!--pages/index/index.wxml — 首页-->
+<view class="page-index {{darkMode ? 'dark' : ''}}">
+  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
+
+  <!-- Store Location Header -->
+  <view class="store-header" bindtap="chooseStore">
+    <view class="store-info-left">
+      <text class="store-icon">📍</text>
+      <view class="store-text">
+        <text class="store-name">{{currentStore.name}}</text>
+        <text class="store-distance" wx:if="{{currentStore.distance}}">距您 {{currentStore.distance}}</text>
+      </view>
+    </view>
+    <view class="store-switch">切换门店 ＞</view>
+  </view>
+
+  <!-- Hero Banner -->
+  <view class="hero">
+    <view class="hero-badge">始于1994年 · 30载品质见证</view>
+    <view class="hero-title">喝好水，选华源</view>
+    <view class="hero-subtitle">守护全家健康饮水</view>
+    <view class="hero-desc">源自鹤山龙口韶龟山谷 250 米深层岩隙，含有丰富的偏硅酸等矿物质。</view>
+    <view class="hero-actions">
+      <button class="btn-primary" bindtap="goProducts">立即浏览产品</button>
+      <button class="btn-outline" bindtap="callService">📞 咨询饮水方案</button>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="entry-item" bindtap="goProducts">
+      <text class="entry-icon">🥤</text>
+      <text class="entry-label">全部产品</text>
+    </view>
+    <view class="entry-item" bindtap="goTickets">
+      <text class="entry-icon">🎫</text>
+      <text class="entry-label">水票预订</text>
+    </view>
+    <view class="entry-item" bindtap="goCalculator">
+      <text class="entry-icon">🧮</text>
+      <text class="entry-label">饮水计算</text>
+    </view>
+    <view class="entry-item" bindtap="goProfile">
+      <text class="entry-icon">🏪</text>
+      <text class="entry-label">门店信息</text>
+    </view>
+  </view>
+
+  <!-- 热门产品 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="badge">热卖推荐</view>
+      <view class="section-title">热卖推荐</view>
+    </view>
+    <scroll-view scroll-x class="hot-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="hot-list">
+        <view class="hot-card card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="hot-img" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="hot-info">
+            <text class="hot-name">{{item.name}}</text>
+            <text class="price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 品牌背书 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="badge">品牌传承</view>
+      <view class="section-title">严选名泉 · 品牌背书</view>
+    </view>
+    <view class="brand-list">
+      <view class="brand-card card" wx:for="{{brands}}" wx:key="name">
+        <view class="brand-top">
+          <text class="brand-icon">{{item.icon}}</text>
+          <view class="brand-meta">
+            <text class="brand-name">{{item.name}}</text>
+            <text class="brand-philo">{{item.philosophy}}</text>
+          </view>
+        </view>
+        <view class="brand-tags">
+          <view class="brand-tag">
+            <text class="tag-label">创始年份</text>
+            <text class="tag-value">{{item.established}}</text>
+          </view>
+          <view class="brand-tag">
+            <text class="tag-label">水源地</text>
+            <text class="tag-value">{{item.origin}}</text>
+          </view>
+        </view>
+        <view class="brand-highlight">
+          <text>⭐ {{item.highlights}}</text>
+        </view>
+        <text class="brand-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 企业数据 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="badge">核心数据</view>
+      <view class="section-title">华源水务在路上</view>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card" wx:for="{{stats}}" wx:key="label">
+        <text class="stat-value-text">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+        <text class="stat-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部间距 -->
+  <view style="height: 40rpx;"></view>
+</view>

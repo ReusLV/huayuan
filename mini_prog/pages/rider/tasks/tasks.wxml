@@ -1,0 +1,62 @@
+<!--pages/rider/tasks/tasks.wxml-->
+<view class="page-rider-tasks {{darkMode ? 'dark' : ''}}">
+  <view class="rider-header">
+    <view class="rider-info">
+      <text class="rider-name">王师傅</text>
+      <text class="rider-status">🕒 护航中</text>
+    </view>
+    <view class="rider-stats">
+      <view class="stat-box">
+        <text class="stat-num">{{deliveringCount}}</text>
+        <text class="stat-lbl">今日待送</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-num text-success">{{completedCount}}</text>
+        <text class="stat-lbl">今日已竣</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title" style="padding: 0 32rpx;">我的任务单</view>
+
+  <view class="empty-state" wx:if="{{tasks.length === 0}}">
+    <text class="empty-icon">🛴</text>
+    <text class="empty-text">当前暂无派送任务</text>
+  </view>
+
+  <view class="task-list">
+    <view class="task-card card" wx:for="{{tasks}}" wx:key="id">
+      <view class="task-header">
+        <text class="task-id">#{{item.id}}</text>
+        <text class="task-time">送达：{{item.deliverySlot}}</text>
+      </view>
+      
+      <view class="task-address">
+        <text class="addr-icon">📍</text>
+        <view class="addr-detail">
+          <text class="addr-text">{{item.address.address}}</text>
+          <text class="addr-person">{{item.address.name}} {{item.address.phone}}</text>
+        </view>
+        <view class="nav-btn" bindtap="openMap" data-addr="{{item.address}}">
+          <text>导航</text>
+        </view>
+      </view>
+
+      <view class="task-items">
+        <text wx:for="{{item.items}}" wx:for-item="prod" wx:key="id">{{prod.name}} x{{prod.quantity}}  </text>
+      </view>
+      
+      <view class="task-remark" wx:if="{{item.remark}}">
+        <text>备注：{{item.remark}}</text>
+      </view>
+      <view class="task-remark" wx:if="{{item.floorFee > 0}}">
+        <text>注意：含楼层搬运费 ¥{{item.floorFee}}</text>
+      </view>
+
+      <view class="task-actions">
+        <button class="btn-outline mini-btn" bindtap="callCustomer" data-phone="{{item.address.phone}}">联系客户</button>
+        <button class="btn-primary mini-btn" bindtap="completeTask" data-id="{{item.id}}">确认送达</button>
+      </view>
+    </view>
+  </view>
+</view>

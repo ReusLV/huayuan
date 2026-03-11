@@ -1,0 +1,34 @@
+<!--pages/products/products.wxml — 产品列表-->
+<view class="page-products {{darkMode ? 'dark' : ''}}">
+  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
+  <!-- 分类 Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{activeTab === 'barrel' ? 'active' : ''}}" bindtap="switchTab" data-tab="barrel">桶装水</view>
+    <view class="tab-item {{activeTab === 'bottle' ? 'active' : ''}}" bindtap="switchTab" data-tab="bottle">支装水</view>
+    <view class="tab-item {{activeTab === 'ticket' ? 'active' : ''}}" bindtap="switchTab" data-tab="ticket">🎫 水票</view>
+  </view>
+
+  <!-- 产品网格 -->
+  <view class="product-grid">
+    <view class="product-item card" wx:for="{{filteredProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="promo-tag" wx:if="{{item.promo}}">{{item.promo}}</view>
+      <image class="product-img" src="{{item.imageUrl}}" mode="aspectFill" />
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-desc">{{item.desc}}</text>
+        <view class="product-bottom">
+          <text class="price price-large">¥{{item.price}}</text>
+          <!-- 未加购：显示加号按钮 -->
+          <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}" wx:if="{{!item.cartQty}}">+</view>
+          <!-- 已加购：显示数量加减控件 -->
+          <view class="quantity-control" wx:if="{{item.cartQty}}" catchtap="stopBubble">
+            <view class="quantity-btn" catchtap="decrease" data-id="{{item.id}}">−</view>
+            <text class="quantity-num">{{item.cartQty}}</text>
+            <view class="quantity-btn qty-plus" catchtap="increase" data-id="{{item.id}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

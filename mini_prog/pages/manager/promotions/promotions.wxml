@@ -1,0 +1,50 @@
+<!--pages/manager/promotions/promotions.wxml-->
+<view class="page-promotions {{darkMode ? 'dark' : ''}}">
+  <view class="promo-header">
+    <text class="title">发券与营销管理</text>
+    <text class="subtitle">创建系统优惠券供用户下单使用</text>
+  </view>
+
+  <!-- 创建新满减券 -->
+  <view class="form-container">
+    <view class="section-title">新建优惠券</view>
+    <view class="form-group">
+      <view class="form-label">券名称 🏷️</view>
+      <input class="form-input" placeholder="例如：夏日狂欢满50减10" value="{{newCoupon.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">使用门槛 (满 X 元) 🛒</view>
+      <input class="form-input" type="number" placeholder="例如：50" value="{{newCoupon.minAmount}}" bindinput="onInput" data-field="minAmount" />
+    </view>
+    <view class="form-group" style="border-bottom:none;">
+      <view class="form-label">立减金额 (减 Y 元) 💰</view>
+      <input class="form-input" type="number" placeholder="例如：10" value="{{newCoupon.discount}}" bindinput="onInput" data-field="discount" />
+    </view>
+    
+    <button class="btn-primary create-btn" bindtap="createCoupon">生成并发布</button>
+  </view>
+
+  <!-- 已发行的券列表 -->
+  <view class="coupon-list-container">
+    <view class="section-title" style="margin-top:40rpx;">进行中的活动</view>
+    
+    <view class="empty-state" wx:if="{{coupons.length === 0}}">
+      <text class="empty-icon">🪹</text>
+      <text class="empty-text">当前暂无任何进行中的优惠</text>
+    </view>
+
+    <view class="coupon-card card" wx:for="{{coupons}}" wx:key="id">
+      <view class="coupon-left">
+        <text class="coupon-value"><text style="font-size:24rpx;">¥</text>{{item.discount}}</text>
+        <text class="coupon-req">满{{item.minAmount}}元可用</text>
+      </view>
+      <view class="coupon-right">
+        <text class="coupon-name">{{item.name}}</text>
+        <text class="coupon-desc">全场通用 | 长期有效</text>
+      </view>
+      <view class="coupon-action" bindtap="removeCoupon" data-id="{{item.id}}">
+        <text>下线</text>
+      </view>
+    </view>
+  </view>
+</view>

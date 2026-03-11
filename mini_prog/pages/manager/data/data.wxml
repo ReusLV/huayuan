@@ -1,0 +1,47 @@
+<!--pages/manager/data/data.wxml-->
+<view class="page-data {{darkMode ? 'dark' : ''}}">
+  <view class="header">
+    <text class="title">数据报表</text>
+    <text class="subtitle">实时监控门店运营状况</text>
+  </view>
+
+  <view class="summary-cards">
+    <view class="data-card card bg-gradient-blue">
+      <view class="card-title">本月累计营业额 (元)</view>
+      <view class="card-value">12,450.00</view>
+      <view class="card-footer">较上月同期 <text class="up">↑ 12%</text></view>
+    </view>
+    
+    <view class="data-card card bg-gradient-green">
+      <view class="card-title">本月完成订单 (笔)</view>
+      <view class="card-value">342</view>
+      <view class="card-footer">较上月同期 <text class="up">↑ 8%</text></view>
+    </view>
+  </view>
+
+  <!-- 模拟的图表区域 -->
+  <view class="chart-section card">
+    <view class="section-title">近7天销售趋势</view>
+    <!-- 这里为了演示使用纯CSS画一个简单的模拟柱状图 -->
+    <view class="mock-chart">
+      <view class="bar-col" wx:for="{{chartData}}" wx:key="day">
+        <view class="bar-value">{{item.val}}</view>
+        <view class="bar" style="height: {{item.height}}%;"></view>
+        <view class="bar-label">{{item.day}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-section card">
+    <view class="section-title">热销商品排行 TOP 3</view>
+    <view class="top-list">
+      <view class="top-item" wx:for="{{topProducts}}" wx:key="name">
+        <view class="top-index">{{index + 1}}</view>
+        <view class="top-info">
+          <text class="top-name">{{item.name}}</text>
+          <text class="top-sales">销量: {{item.sales}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

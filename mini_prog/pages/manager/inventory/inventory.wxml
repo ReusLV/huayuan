@@ -1,0 +1,27 @@
+<!--pages/manager/inventory/inventory.wxml-->
+<view class="page-inventory {{darkMode ? 'dark' : ''}}">
+  <view class="inventory-header">
+    <text class="title">商品上下架管理</text>
+    <text class="subtitle">管理前端小程序显示的商品</text>
+  </view>
+
+  <view class="product-list">
+    <view class="product-item card" wx:for="{{products}}" wx:key="id">
+      <image class="product-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">¥{{item.price}}</text>
+        <text class="product-sales">已售: {{item.sales}}</text>
+      </view>
+      <view class="product-action">
+        <text class="status-label {{item.onSale ? 'text-success' : 'text-danger'}}">{{item.onSale ? '销售中' : '已下架'}}</text>
+        <switch checked="{{item.onSale}}" bindchange="toggleSale" data-id="{{item.id}}" color="#4A90E2" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部固定栏 -->
+  <view class="bottom-bar safe-bottom">
+    <button class="btn-primary flex-1" bindtap="goAddProduct">添加新商品</button>
+  </view>
+</view>

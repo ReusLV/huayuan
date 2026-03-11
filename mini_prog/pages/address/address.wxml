@@ -1,0 +1,54 @@
+<!--pages/address/address.wxml — 收货地址-->
+<view class="page-address {{darkMode ? 'dark' : ''}}">
+  <!-- 地址列表 -->
+  <view class="addr-list" wx:if="{{!editing}}">
+    <view class="addr-card card {{item.isDefault ? 'addr-default' : ''}}" wx:for="{{addresses}}" wx:key="id">
+      <view class="addr-main" bindtap="selectAddress" data-id="{{item.id}}">
+        <view class="addr-row">
+          <text class="addr-name">{{item.name}}</text>
+          <text class="addr-phone">{{item.phone}}</text>
+          <view class="addr-default-tag" wx:if="{{item.isDefault}}">默认</view>
+        </view>
+        <text class="addr-detail">{{item.address}}</text>
+      </view>
+      <view class="addr-actions">
+        <text class="addr-action" catchtap="setDefault" data-id="{{item.id}}">设为默认</text>
+        <text class="addr-action" catchtap="editAddress" data-index="{{index}}">编辑</text>
+        <text class="addr-action addr-delete" catchtap="deleteAddress" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{addresses.length === 0}}">
+      <text class="empty-icon">📍</text>
+      <text class="empty-text">还没有收货地址</text>
+    </view>
+
+    <button class="btn-primary addr-add-btn" bindtap="showAddForm">+ 新增地址</button>
+    <button class="btn-outline addr-wx-btn" bindtap="importWxAddress">从微信导入地址</button>
+  </view>
+
+  <!-- 编辑/新增表单 -->
+  <view class="addr-form card" wx:if="{{editing}}">
+    <view class="form-title">{{editingId ? '编辑地址' : '新增地址'}}</view>
+
+    <view class="form-group">
+      <text class="form-label">收货人</text>
+      <input class="form-input" placeholder="请输入姓名" value="{{formName}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">电话号码</text>
+      <input class="form-input" type="number" placeholder="请输入手机号" value="{{formPhone}}" bindinput="onPhoneInput" maxlength="11" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">详细地址</text>
+      <textarea class="form-textarea" placeholder="例如：鹤山市沙坪街道XX路XX号XX楼" value="{{formAddress}}" bindinput="onAddressInput" maxlength="200" />
+    </view>
+
+    <view class="form-actions">
+      <button class="btn-outline form-cancel" bindtap="cancelEdit">取消</button>
+      <button class="btn-primary form-save" bindtap="saveAddress">保存</button>
+    </view>
+  </view>
+</view>

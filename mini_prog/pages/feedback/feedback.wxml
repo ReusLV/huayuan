@@ -1,0 +1,47 @@
+<!--pages/feedback/feedback.wxml-->
+<view class="page-feedback {{darkMode ? 'dark' : ''}}">
+  <view class="feedback-header">
+    <text class="header-title">意见反馈</text>
+    <text class="header-desc">感谢您的宝贵意见，我们将不断改进</text>
+  </view>
+
+  <view class="form-group card">
+    <view class="form-label">问题类型</view>
+    <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{types}}">
+      <view class="picker-value">
+        <text>{{types[typeIndex]}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-group card">
+    <view class="form-label">反馈内容 (必填)</view>
+    <textarea class="feedback-input" 
+              placeholder="请输入您遇到的问题或建议，我们将尽快处理..." 
+              value="{{content}}" 
+              bindinput="onInput"
+              maxlength="500"></textarea>
+    <view class="word-count">{{content.length}}/500</view>
+  </view>
+
+  <view class="form-group card">
+    <view class="form-label">图片上传 (选填，最多3张)</view>
+    <view class="image-uploader">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+        <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 3}}">
+        <text class="upload-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-group card">
+    <view class="form-label">联系电话 (选填)</view>
+    <input class="phone-input" type="number" placeholder="便于我们联系您解决问题" value="{{phone}}" bindinput="onPhoneInput" />
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="submitFeedback">提交反馈</button>
+</view>

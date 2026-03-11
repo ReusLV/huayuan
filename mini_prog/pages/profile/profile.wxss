@@ -1,0 +1,263 @@
+/* pages/profile/profile.wxss */
+
+.page-profile {
+  padding-bottom: 40rpx;
+}
+
+/* Header */
+.profile-header {
+  background: linear-gradient(135deg, #4A90E2, #357ABD);
+  padding: 60rpx 40rpx 48rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  color: #fff;
+}
+
+.profile-avatar-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.4);
+}
+
+.login-btn-container {
+  margin-bottom: 8rpx;
+}
+
+.login-btn {
+  background: #ffffff !important;
+  color: #4A90E2 !important;
+  font-size: 28rpx !important;
+  font-weight: bold;
+  border-radius: 100rpx;
+  padding: 0 40rpx;
+  line-height: 60rpx;
+  height: 60rpx;
+  margin: 0;
+}
+
+.phone-container {
+  margin-top: 10rpx;
+}
+
+.bind-phone-btn {
+  background: rgba(255,255,255,0.2) !important;
+  color: #ffffff !important;
+  font-size: 24rpx !important;
+  border: 1rpx solid #ffffff;
+  border-radius: 100rpx;
+  padding: 0 24rpx;
+  margin: 0;
+}
+
+.profile-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.profile-slogan {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 4rpx;
+}
+
+/* Menu Grid */
+.menu-grid {
+  display: flex;
+  background: var(--bg-card);
+  margin: -20rpx 24rpx 0;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 10;
+  padding: 32rpx 16rpx;
+}
+
+.menu-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.menu-icon {
+  font-size: 48rpx;
+}
+
+.menu-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Section */
+.section {
+  padding: 32rpx 24rpx 0;
+}
+
+/* Contact */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.contact-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.contact-icon {
+  font-size: 40rpx;
+}
+
+.contact-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.contact-value {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4rpx;
+}
+
+.contact-tip {
+  display: block;
+  font-size: 20rpx;
+  color: #bbb;
+  margin-top: 2rpx;
+}
+
+.contact-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  font-weight: 300;
+}
+
+/* About */
+.about-card {
+  padding: 28rpx;
+  border-radius: 20rpx;
+}
+
+.about-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.about-tag {
+  padding: 8rpx 20rpx;
+  background: rgba(74,144,226,0.08);
+  border-radius: 100rpx;
+  font-size: 22rpx;
+  color: #4A90E2;
+  font-weight: 600;
+}
+
+/* Quality Table */
+.quality-card {
+  padding: 8rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.quality-row {
+  display: flex;
+  padding: 20rpx 16rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.quality-row:last-child {
+  border-bottom: none;
+}
+
+.quality-header {
+  background: var(--water-light);
+  border-radius: 12rpx;
+}
+
+.quality-header .quality-col {
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: 22rpx;
+}
+
+.quality-col {
+  flex: 1;
+  font-size: 24rpx;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.quality-col.highlight {
+  color: #4A90E2;
+  font-weight: 700;
+}
+
+.quality-col.muted {
+  color: var(--text-muted);
+}
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.faq-item {
+  padding: 28rpx;
+  border-radius: 20rpx;
+}
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.faq-arrow {
+  font-size: 36rpx;
+  color: #4A90E2;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.faq-a {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-color);
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.7;
+}

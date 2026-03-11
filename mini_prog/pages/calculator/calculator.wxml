@@ -1,0 +1,92 @@
+<!--pages/calculator/calculator.wxml — 智能饮水计算器-->
+<view class="page-calc {{darkMode ? 'dark' : ''}}">
+  <view class="calc-header">
+    <view class="badge">智能规划</view>
+    <view class="section-title">智能计算每日桶数</view>
+    <view class="section-subtitle">输入人数和饮水习惯，快速估算饮水方案</view>
+  </view>
+
+  <!-- 快速场景 -->
+  <view class="scene-section">
+    <text class="scene-label">快速选择场景</text>
+    <view class="scene-list">
+      <view class="scene-chip {{activeScene === 0 ? 'active' : ''}}" bindtap="selectScene" data-index="0">🚶 独居</view>
+      <view class="scene-chip {{activeScene === 1 ? 'active' : ''}}" bindtap="selectScene" data-index="1">👨‍👩‍👧‍👦 标准家庭</view>
+      <view class="scene-chip {{activeScene === 2 ? 'active' : ''}}" bindtap="selectScene" data-index="2">🏢 小型公司</view>
+      <view class="scene-chip {{activeScene === 3 ? 'active' : ''}}" bindtap="selectScene" data-index="3">🏢 中型企业</view>
+    </view>
+  </view>
+
+  <!-- 输入表单 -->
+  <view class="calc-form card">
+    <view class="form-row">
+      <view class="form-group">
+        <text class="form-label">👥 饮水人数</text>
+        <input type="number" class="form-input" value="{{people}}" bindinput="onPeopleInput" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">💧 人均饮水量 (L/天)</text>
+        <input type="digit" class="form-input" value="{{intake}}" bindinput="onIntakeInput" />
+      </view>
+    </view>
+
+    <view class="form-row">
+      <view class="form-group">
+        <text class="form-label">📦 选择产品</text>
+        <picker mode="selector" range="{{productNames}}" value="{{productIndex}}" bindchange="onProductChange">
+          <view class="form-picker">{{productNames[productIndex]}} ▾</view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <text class="form-label">🚚 每周配送次数</text>
+        <picker mode="selector" range="{{frequencyOptions}}" range-key="label" value="{{frequencyIndex}}" bindchange="onFrequencyChange">
+          <view class="form-picker">{{frequencyOptions[frequencyIndex].label}} ▾</view>
+        </picker>
+      </view>
+    </view>
+
+    <button class="btn-primary calc-btn" bindtap="calculate">生成专属订水方案</button>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="result-section" wx:if="{{showResult}}">
+    <view class="result-product card">
+      <image class="result-img" src="{{selectedProduct.imageUrl}}" mode="aspectFill" />
+      <view>
+        <text class="result-tag">当前选择产品</text>
+        <text class="result-product-name">{{selectedProduct.name}}</text>
+      </view>
+    </view>
+
+    <view class="result-grid">
+      <view class="result-card highlight-card">
+        <text class="result-label">建议单次配送</text>
+        <text class="result-value">{{perDelivery}}<text class="result-unit">{{unitLabel}}</text></text>
+      </view>
+      <view class="result-card">
+        <text class="result-label">预估月消耗</text>
+        <text class="result-value">{{monthlyBuckets}}<text class="result-unit">{{unitLabel}}</text></text>
+      </view>
+      <view class="result-card">
+        <text class="result-label">预估月结算</text>
+        <text class="result-value">¥{{monthlyCost}}</text>
+      </view>
+    </view>
+
+    <view class="analysis-card card">
+      <text class="analysis-title">✨ 方案深度分析</text>
+      <view class="analysis-item">
+        <text class="analysis-icon">📊</text>
+        <text class="analysis-text">您的团队每月总需水量约为 {{monthlyLiters}} 升，每月大约需要配送 {{monthlyBuckets}} {{unitLabel}}。</text>
+      </view>
+      <view class="analysis-item">
+        <text class="analysis-icon">💰</text>
+        <text class="analysis-text">如果购买水票（通常买10送2-4），月度预算可降至约 ¥{{discountCost}}。</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!showResult}}" class="empty-hint">
+    <text>填写以上信息，获取您的专属饮水规划方案</text>
+  </view>
+</view>

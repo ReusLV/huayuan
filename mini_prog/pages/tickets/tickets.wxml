@@ -1,0 +1,48 @@
+<!--pages/tickets/tickets.wxml — 水票-->
+<view class="page-tickets {{darkMode ? 'dark' : ''}}">
+  <!-- 我的水票 -->
+  <view class="section" wx:if="{{myTickets.length > 0}}">
+    <view class="section-title">我的水票</view>
+    <view class="ticket-list">
+      <view class="ticket-card card" wx:for="{{myTickets}}" wx:key="id">
+        <view class="ticket-info-left">
+          <text class="ticket-name">{{item.name}}</text>
+          <text class="ticket-volume">总计：{{item.totalBought}}张 | 已用：{{item.usedCount}}张</text>
+          <text class="ticket-volume">有效期至：{{item.expireTime}}</text>
+        </view>
+        <view class="ticket-remain">
+          <text class="remain-num">{{item.totalBought - item.usedCount}}</text>
+          <text class="remain-text">剩余(张)</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tickets-header" style="margin-top: 40rpx;">
+    <view class="badge">特惠套餐</view>
+    <view class="section-title">购买水票套餐</view>
+    <view class="section-subtitle">买得多送得多，最高买10送10。</view>
+  </view>
+
+  <view class="ticket-list">
+    <view class="ticket-card card" wx:for="{{tickets}}" wx:key="name">
+      <view class="ticket-promo" wx:if="{{item.promo}}">{{item.promo}}</view>
+      <view class="ticket-icon-wrap">
+        <text class="ticket-icon">🎫</text>
+      </view>
+      <text class="ticket-name">{{item.name}}</text>
+      <text class="ticket-volume">规格：{{item.volume}}</text>
+      <view class="ticket-price-wrap">
+        <text class="price price-large">¥{{item.price}}</text>
+        <text class="price-unit">/张</text>
+      </view>
+      <button class="btn-primary ticket-btn" bindtap="buyTicket" data-ticket="{{encodeURIComponent(JSON.stringify(item))}}">立即购买</button>
+    </view>
+  </view>
+
+  <view class="ticket-hint">
+    <text>💡 企业客户或大批量采购（100张以上）请直接联系客服申请专属优惠。</text>
+  </view>
+
+  <button class="btn-primary ticket-call-btn" bindtap="callService">📞 拨打客服热线</button>
+</view>

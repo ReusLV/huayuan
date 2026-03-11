@@ -1,0 +1,312 @@
+// utils/data.js — 华源水业共享数据模块
+
+const products = [
+    { id: 1, name: "华山泉天然泉水 (18.9L)", price: 18.0, category: "barrel", desc: "【华山泉】始于1992年，曾为奥运会、亚运会指定用水。源自龙口250米深层岩隙，标准18.9L大容量，是三十年口碑之选。", imageUrl: "/images/华山泉五加仑.jpg" },
+    { id: 2, name: "华山泉 (12.3L)", price: 20.0, category: "barrel", desc: "【华山泉】轻便12.3L规格。源自韶龟山谷93%森林覆盖区，天然弱碱，换水自如，适合追求生活品质的现代小家庭。", imageUrl: "/images/华山泉12.3L.jpg" },
+    { id: 3, name: "华山泉 (16L)", price: 18.0, category: "barrel", desc: "【华山泉】黄金比例16L。适配主流机型，传承三十年生产工艺，每一滴都经过岩层自然沥滤，口感圆润甘甜。", imageUrl: "/images/16L.jpg" },
+    { id: 4, name: "珍井一号 (18L)", price: 18.0, category: "barrel", desc: "【珍井一号】主打深山山泉。18L充足规格，坚持水源地直供，矿物质均衡，是品茶、养生的理想水源方案。", imageUrl: "/images/珍井一号2.jpg" },
+    { id: 5, name: "加仑加山泉水 (17.8L)", price: 18.0, category: "barrel", desc: "【加仑加】经济高产款。17.8L满足高频用水，清冽口感媲美名泉，是工业园区与繁忙单位的卓越性价比搭档。", imageUrl: "/images/加仑加桶装水1.jpg" },
+    { id: 6, name: "十里方圆桶装水 (18.9L)", price: 15.0, category: "barrel", desc: "【十里方圆】社区惠民首选。18.9L大容量，坚持每日新鲜入库，将优质山泉水的价格带回实惠，走入千家万户。", imageUrl: "/images/十里方圆桶装水.jpg" },
+    { id: 7, name: "农夫山泉 (19L)", price: 32.0, category: "barrel", desc: "【农夫山泉】坚持高端品质，19L特大装。天然水源地监测、先进灌装线生产，是大品牌忠实用户的信赖之选。", imageUrl: "/images/农夫山泉桶装水.jpg" },
+    { id: 8, name: "华山泉 (380ml×24支)", price: 23.0, category: "bottle", desc: "【华山泉】380ml会议精品。24支整箱装，曾款待多届体育盛事嘉宾。瓶体精致，商务洽谈与接待的最佳点缀。", imageUrl: "/images/380ML2.jpg" },
+    { id: 9, name: "华山泉 (600ml×24支)", price: 32.0, category: "bottle", desc: "【华山泉】600ml运动型支装。24支足量补给，三十年矿泉水工艺结晶，为您在户外探索中注入健康动力。", imageUrl: "/images/600ML2.jpg" },
+    { id: 10, name: "华山泉 (1.5L×12支)", price: 26.0, category: "bottle", desc: "【华山泉】1.5L大支系列。12支整箱，单支量足以支撑单人全天户外需求，居家急用与长途自驾的安心伴侣。", imageUrl: "/images/1.5L.jpg" },
+    { id: 11, name: "加仑加支装水 (428ml×24支)", price: 23.0, category: "bottle", desc: "【加仑加】差异化428ml支装。24支整箱，握感符合人体工学，甘甜口感深受年轻人喜爱，极具活力的派发首选。", imageUrl: "/images/加仑加支装水428ML.jpg" },
+    { id: 12, name: '鼎湖山泉 (18.9L)', price: 22.0, category: 'barrel', desc: '【鼎湖山泉】始于2000年，引联合国自然保护区之水。18.9L桶装，独具「自然密滤」专利，保留岭南名泉活性。', imageUrl: '/images/鼎湖山泉.jpg' },
+    { id: 13, name: "昆露山泉 (18.9L)", price: 18.0, category: "barrel", desc: "【昆露山泉】洁净纯爽18.9L。坚持多重深层过滤，确保水质如初生般纯净，是茶室与高端实验室常驻款。", imageUrl: "/images/昆露山泉.jpg" },
+    { id: 14, name: "农夫山泉一次性 (12.9L)", price: 24.0, category: "barrel", desc: "【农夫山泉】12.9L一次性桶。无二次污染疑虑，无需缴存押金，开盖即饮，代表现代便捷的用水工业高峰。", imageUrl: "/images/华山泉12L.jpg" },
+    { id: 15, name: "加仑加山泉 (5L×4支)", price: 36.0, category: "bottle", desc: "【加仑加】家庭量贩5L规格。4支整箱，单支容量堪比小桶水，适合煮饭水机使用，是温馨家庭的厨房标配。", imageUrl: "/images/加仑加支装水.jpg" },
+    // —— 水票 ——
+    { id: 16, name: "华山泉水票 (18.9L)", price: 18.0, category: "ticket", desc: "买10送4！华山泉天然泉水水票，每张兑换18.9L桶装水一桶，配送时交给师傅即可。", imageUrl: "/images/华山泉五加仑.jpg", promo: "买10送4" },
+    { id: 17, name: "珍井一号水票 (18L)", price: 18.0, category: "ticket", desc: "买10送4！珍井一号山泉水水票，每张兑换18L桶装水一桶，预付更省心。", imageUrl: "/images/珍井一号2.jpg", promo: "买10送4" },
+    { id: 18, name: "加仑加水票 (17.8L)", price: 18.0, category: "ticket", desc: "买10送2！加仑加山泉水水票，每张兑换17.8L桶装水一桶，经济实惠。", imageUrl: "/images/加仑加桶装水1.jpg", promo: "买10送2" },
+    { id: 19, name: "十里方圆水票 (18.9L)", price: 15.0, category: "ticket", desc: "买10送10！十里方圆桶装水水票，超值翻倍赠送，社区惠民首选。", imageUrl: "/images/十里方圆桶装水.jpg", promo: "买10送10" }
+];
+
+const brands = [
+    {
+        name: "华山泉 (Huashan)",
+        origin: "鹤山 · 龙口韶龟山谷",
+        established: "1992",
+        philosophy: "健康活力，始于1992",
+        highlights: "曾指定为奥运会/亚运会中国体育代表团专用矿泉水",
+        desc: "华山泉诞生于广东鹤山，水源取自地下250米深层岩隙。地处93%森林覆盖率的韶龟山谷，水质经自然沥滤而成，富含偏硅酸等微量元素，是三十年来广东人信赖的红色经典品牌。",
+        icon: "🏺"
+    },
+    {
+        name: "鼎湖山泉",
+        origin: "肇庆 · 鼎湖山保护区",
+        established: "2000",
+        philosophy: "以水养人，自然密滤",
+        highlights: "联合国自然资源保护区水源，国家标准起草单位",
+        desc: '鼎湖山泉依托肇庆鼎湖山优越生态，首创「自然密滤」发明专利技术。保留岭南山泉的天然活性成分，是广东高净值家庭和对水质有极致要求的用户之选。',
+        icon: "⛰️"
+    },
+    {
+        name: "农夫山泉",
+        origin: "全国多处优质水源地",
+        established: "1996",
+        philosophy: "大自然的搬运工",
+        highlights: "中国包装饮用水销量领先品牌",
+        desc: "农夫山泉致力于寻找全国范围内最优质的天然水源地。其产品以天然弱碱性为核心竞争力，坚持不添加任何人工矿物质，引领了中国天然饮用水的饮用风潮。",
+        icon: "🌿"
+    }
+];
+
+const tickets = [
+    { name: "华山泉天然泉水水票", volume: "18.9L", price: 18.0, promo: "买10送4" },
+    { name: "珍井一号山泉水水票", volume: "18L", price: 18.0, promo: "买10送4" },
+    { name: "加仑加山泉水水票", volume: "17.8L", price: 18.0, promo: "买10送2" },
+    { name: "十里方圆桶装水水票", volume: "18.9L", price: 15.0, promo: "买10送10" }
+];
+
+const qualityData = [
+    { metric: '偏硅酸', value: '35-70 mg/L', limit: '≥ 25 mg/L' },
+    { metric: 'PH 值', value: '7.0 - 8.0', limit: '6.5 - 8.5' },
+    { metric: '溶解性总固体', value: '200 - 400 mg/L', limit: '≤ 1000 mg/L' },
+    { metric: '菌落总数', value: '未检出', limit: '< 100 CFU/mL' },
+    { metric: '铜绿假单胞菌', value: '未检出', limit: '0 CFU/250mL' }
+];
+
+const faqData = [
+    { q: '水票如何使用？', a: '购买水票后，每次送水时只需将水票交给配送师傅即可，无需再次支付现金，方便快捷。' },
+    { q: '空桶如何处理？', a: '首次订购18.9L桶装水需执行「空桶循环政策」：1. 支付30元/个按押金，退桶时凭押金单全额退还；2. 若长期使用可选50元/个买断空瓶。' },
+    { q: '支持哪些配送区域？', a: '目前覆盖鹤山全境及周边主要乡镇，核心城区承诺1小时内送达。' },
+    { q: '什么是「日落原则」？', a: '这是我们的服务核心：所有接到的服务需求，必在当日日落前完成或给出明确答复，绝不推诿。' }
+];
+
+const stats = [
+    { label: '服务家庭', value: '20,000+', desc: '深耕五邑地区卓越口碑' },
+    { label: '累计配送', value: '40万吨', desc: '30年安全配送零事故' },
+    { label: '极速送达', value: '一小时', desc: '智能核心调度系统支撑' },
+    { label: '诚信之选', value: '23年', desc: '荣誉见证品牌硬核实力' }
+];
+
+// ========= 购物车工具函数 =========
+function getCart() {
+    return wx.getStorageSync('cart') || [];
+}
+
+function saveCart(cart) {
+    wx.setStorageSync('cart', cart);
+}
+
+function addToCart(productId, quantity = 1) {
+    const cart = getCart();
+    const idx = cart.findIndex(item => item.id === productId);
+    if (idx >= 0) {
+        cart[idx].quantity += quantity;
+    } else {
+        cart.push({ id: productId, quantity });
+    }
+    saveCart(cart);
+    return cart;
+}
+
+function removeFromCart(productId) {
+    let cart = getCart();
+    cart = cart.filter(item => item.id !== productId);
+    saveCart(cart);
+    return cart;
+}
+
+function updateQuantity(productId, quantity) {
+    const cart = getCart();
+    const idx = cart.findIndex(item => item.id === productId);
+    if (idx >= 0) {
+        if (quantity <= 0) {
+            cart.splice(idx, 1);
+        } else {
+            cart[idx].quantity = quantity;
+        }
+    }
+    saveCart(cart);
+    return cart;
+}
+
+function clearCart() {
+    saveCart([]);
+}
+
+function getCartCount() {
+    const cart = getCart();
+    return cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function getCartDetail() {
+    const cart = getCart();
+    return cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        return {
+            ...item,
+            ...product,
+            subtotal: product ? product.price * item.quantity : 0
+        };
+    }).filter(item => item.name);
+}
+
+function getCartTotal() {
+    const detail = getCartDetail();
+    return detail.reduce((sum, item) => sum + item.subtotal, 0);
+}
+
+function getProductById(id) {
+    return products.find(p => p.id === id);
+}
+
+// ====== 配送时段 ======
+const deliverySlots = [
+    '上午 9:00 - 12:00',
+    '下午 14:00 - 17:00',
+    '傍晚 17:00 - 20:00'
+];
+
+// ====== 地址管理 ======
+function getAddresses() {
+    return wx.getStorageSync('addresses') || [];
+}
+
+function saveAddresses(list) {
+    wx.setStorageSync('addresses', list);
+}
+
+function addAddress(addr) {
+    const list = getAddresses();
+    addr.id = Date.now();
+    if (list.length === 0) addr.isDefault = true;
+    list.push(addr);
+    saveAddresses(list);
+    return addr;
+}
+
+function updateAddress(addr) {
+    const list = getAddresses();
+    const idx = list.findIndex(a => a.id === addr.id);
+    if (idx >= 0) list[idx] = addr;
+    saveAddresses(list);
+}
+
+function removeAddress(id) {
+    let list = getAddresses();
+    list = list.filter(a => a.id !== id);
+    saveAddresses(list);
+}
+
+function setDefaultAddress(id) {
+    const list = getAddresses();
+    list.forEach(a => { a.isDefault = (a.id === id); });
+    saveAddresses(list);
+}
+
+function getDefaultAddress() {
+    const list = getAddresses();
+    return list.find(a => a.isDefault) || list[0] || null;
+}
+
+// ====== 订单管理 ======
+function getOrders() {
+    return wx.getStorageSync('orders') || [];
+}
+
+function saveOrders(list) {
+    wx.setStorageSync('orders', list);
+}
+
+function createOrder(orderData) {
+    const orders = getOrders();
+    const order = {
+        id: Date.now(),
+        items: orderData.items,
+        address: orderData.address,
+        deliverySlot: orderData.deliverySlot,
+        remark: orderData.remark || '',
+        totalPrice: orderData.totalPrice,
+        totalCount: orderData.totalCount,
+        payMethod: '到付',
+        status: 'pending',
+        statusText: '待配送',
+        createTime: new Date().toLocaleString('zh-CN')
+    };
+    orders.unshift(order);
+    saveOrders(orders);
+    return order;
+}
+
+function getOrderById(id) {
+    const orders = getOrders();
+    return orders.find(o => o.id === id) || null;
+}
+
+function updateOrderStatus(id, status, statusText) {
+    const orders = getOrders();
+    const order = orders.find(o => o.id === id);
+    if (order) {
+        order.status = status;
+        order.statusText = statusText;
+        saveOrders(orders);
+    }
+}
+
+function cancelOrder(id) {
+    updateOrderStatus(id, 'cancelled', '已取消');
+}
+
+// ====== 水票管理 ======
+function getMyTickets() {
+    return wx.getStorageSync('myTickets') || [];
+}
+
+function saveMyTickets(list) {
+    wx.setStorageSync('myTickets', list);
+}
+
+function buyTicket(ticketData) {
+    const tickets = getMyTickets();
+    // Simplified logic: push a summary of purchased tickets
+    const purchase = {
+        id: Date.now(),
+        ticketId: ticketData.id || 0,
+        name: ticketData.name,
+        volume: ticketData.volume,
+        totalBought: ticketData.buyCount,
+        usedCount: 0,
+        buyTime: new Date().toLocaleString('zh-CN'),
+        expireTime: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleString('zh-CN') // 1 year validity
+    };
+    tickets.unshift(purchase);
+    saveMyTickets(tickets);
+    return purchase;
+}
+
+module.exports = {
+    products,
+    brands,
+    tickets,
+    qualityData,
+    faqData,
+    stats,
+    deliverySlots,
+    getCart,
+    addToCart,
+    removeFromCart,
+    updateQuantity,
+    clearCart,
+    getCartCount,
+    getCartDetail,
+    getCartTotal,
+    getProductById,
+    getAddresses,
+    addAddress,
+    updateAddress,
+    removeAddress,
+    setDefaultAddress,
+    getDefaultAddress,
+    getOrders,
+    createOrder,
+    getOrderById,
+    updateOrderStatus,
+    cancelOrder,
+    getMyTickets,
+    buyTicket
+};
+

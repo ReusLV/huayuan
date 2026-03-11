@@ -1,0 +1,122 @@
+/* pages/manager/promotions/promotions.wxss */
+.page-promotions {
+  padding: 24rpx;
+  background-color: var(--bg-secondary);
+  min-height: 100vh;
+}
+
+.promo-header {
+  margin-bottom: 32rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+/* Form */
+.form-container {
+  background: var(--bg-primary);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.03);
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+  border-bottom: 1rpx solid var(--border-color);
+  padding-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.create-btn {
+  margin-top: 40rpx;
+  border-radius: 12rpx;
+}
+
+/* Cards */
+.coupon-card {
+  display: flex;
+  margin-bottom: 24rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.coupon-left {
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  color: #fff;
+  padding: 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 160rpx;
+}
+
+.coupon-value {
+  font-size: 48rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.coupon-req {
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+
+.coupon-right {
+  flex: 1;
+  padding: 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.coupon-name {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.coupon-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.coupon-action {
+  background: #ff4d4f;
+  color: #fff;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: bold;
+}

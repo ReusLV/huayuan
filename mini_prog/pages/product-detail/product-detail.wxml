@@ -1,0 +1,50 @@
+<!--pages/product-detail/product-detail.wxml — 产品详情-->
+<view class="page-detail {{darkMode ? 'dark' : ''}}" wx:if="{{product}}">
+  <!-- 产品大图 -->
+  <view class="detail-img-wrap">
+    <image class="detail-img" src="{{product.imageUrl}}" mode="aspectFill" />
+  </view>
+
+  <!-- 产品信息 -->
+  <view class="detail-info card">
+    <view class="detail-price-row">
+      <text class="price price-large">¥{{product.price}}</text>
+      <text class="detail-category badge">{{product.category === 'barrel' ? '桶装水' : '支装水'}}</text>
+    </view>
+    <text class="detail-name">{{product.name}}</text>
+    <view class="divider"></view>
+    <text class="detail-desc">{{product.desc}}</text>
+  </view>
+
+  <!-- 服务保障 -->
+  <view class="service-card card">
+    <text class="service-title">服务保障</text>
+    <view class="service-list">
+      <view class="service-item">
+        <text class="service-icon">🚚</text>
+        <text>一小时极速送达</text>
+      </view>
+      <view class="service-item">
+        <text class="service-icon">✅</text>
+        <text>30年品质保障</text>
+      </view>
+      <view class="service-item">
+        <text class="service-icon">📞</text>
+        <text>日落原则售后</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-bottom detail-bar">
+    <button class="btn-outline detail-btn-outline" bindtap="addToCart">
+      🛒 加入购物车
+    </button>
+    <button class="btn-primary detail-btn-primary" bindtap="buyNow">
+      立即下单
+    </button>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 160rpx;"></view>
+</view>

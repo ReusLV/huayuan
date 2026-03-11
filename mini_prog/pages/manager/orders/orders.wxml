@@ -1,0 +1,57 @@
+<!--pages/manager/orders/orders.wxml-->
+<view class="page-manager-orders {{darkMode ? 'dark' : ''}}">
+  <!-- 顶部分类 Tab -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">待处理</view>
+    <view class="tab-item {{currentTab === 'delivering' ? 'active' : ''}}" bindtap="switchTab" data-tab="delivering">配送中</view>
+  </view>
+
+  <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无相关订单</text>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="orders-list" wx:if="{{filteredOrders.length > 0}}">
+    <view class="order-card card" wx:for="{{filteredOrders}}" wx:key="id">
+      <view class="order-card-header">
+        <text class="order-id">单号：{{item.id}}</text>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="order-time-row">
+        <text>下单时间：{{item.createTime}}</text>
+        <text class="price font-bold">¥{{item.totalPrice}}</text>
+      </view>
+
+      <view class="order-delivery-info">
+        <view class="info-row">
+          <text class="icon">📍</text>
+          <text class="text">{{item.address.address}} ({{item.address.name}} {{item.address.phone}})</text>
+        </view>
+        <view class="info-row">
+          <text class="icon">🕐</text>
+          <text class="text">要求送达：{{item.deliverySlot}}</text>
+        </view>
+      </view>
+
+      <view class="order-products">
+        <text wx:for="{{item.items}}" wx:for-item="prod" wx:key="id">{{prod.name}} x{{prod.quantity}}  </text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="order-card-footer">
+        <button class="btn-outline mini-btn" bindtap="callCustomer" data-phone="{{item.address.phone}}">联系客户</button>
+        
+        <block wx:if="{{item.status === 'pending'}}">
+          <button class="btn-primary mini-btn" bindtap="dispatchOrder" data-id="{{item.id}}">派单配送</button>
+        </block>
+
+        <block wx:if="{{item.status === 'delivering'}}">
+          <button class="btn-outline mini-btn status-btn" bindtap="viewRiderInfo" data-id="{{item.id}}">查看骑手</button>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
