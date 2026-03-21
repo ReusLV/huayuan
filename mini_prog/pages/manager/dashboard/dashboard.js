@@ -1,6 +1,7 @@
 // pages/manager/dashboard/dashboard.js
 const app = getApp();
 const data = require('../../../utils/data.js');
+const audio = require('../../../utils/audio.js');
 
 Page({
     data: {
@@ -9,7 +10,9 @@ Page({
         todayOrders: 0,
         todayRevenue: 0,
         pendingCount: 0,
-        recentOrders: []
+        recentOrders: [],
+        showNewOrderAlert: false,
+        newOrderId: ''
     },
 
     onShow() {
@@ -46,6 +49,24 @@ Page({
             pendingCount: pendingOrders.length,
             recentOrders: orders.slice(0, 3) // Top 3 most recent
         });
+
+        // Check for new pending order
+        if (pendingOrders.length > 0) {
+            const newestPending = pendingOrders[0];
+            const lastSeenId = wx.getStorageSync('lastSeenManagerOrderId');
+            if (newestPending.id !== lastSeenId) {
+                audio.playNotification('new_order');
+                this.setData({
+                    showNewOrderAlert: true,
+                    newOrderId: newestPending.id
+                });
+                wx.setStorageSync('lastSeenManagerOrderId', newestPending.id);
+            }
+        }
+    },
+
+    closeAlert() {
+        this.setData({ showNewOrderAlert: false });
     },
 
     goOrders() {

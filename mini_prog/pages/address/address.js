@@ -122,5 +122,19 @@ Page({
                 });
             }
         });
+    },
+
+    chooseLocationFromMap() {
+        wx.chooseLocation({
+            success: (res) => {
+                this.setData({
+                    editing: true,
+                    editingId: null,
+                    formName: this.data.formName || '',
+                    formPhone: this.data.formPhone || '',
+                    formAddress: res.address + res.name
+                });
+            }
+        });
     }
 });

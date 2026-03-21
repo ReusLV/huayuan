@@ -1,13 +1,17 @@
 // pages/rider/tasks/tasks.js
 const app = getApp();
 const data = require('../../../utils/data.js');
+const audio = require('../../../utils/audio.js');
 
 Page({
     data: {
         darkMode: false,
         tasks: [],
         deliveringCount: 0,
-        completedCount: 0
+        completedCount: 0,
+        currentTab: 'delivering', // delivering | completed
+        showNewTaskAlert: false,
+        newTaskOrderId: ''
     },
 
     onShow() {
@@ -21,18 +25,49 @@ Page({
     },
 
     loadTasks() {
-        // Rider specifically looks for 'delivering' status
         const allOrders = data.getOrders();
+        const { currentTab } = this.data;
 
         const delivering = allOrders.filter(o => o.status === 'delivering');
-        // Let's assume completed ones today for the counter
         const completed = allOrders.filter(o => o.status === 'completed');
 
+        const filteredTasks = currentTab === 'delivering' ? delivering : completed;
+
         this.setData({
-            tasks: delivering,
+            tasks: filteredTasks,
             deliveringCount: delivering.length,
             completedCount: completed.length
         });
+
+        // Notification logic (only for delivering tasks)
+        if (delivering.length > 0) {
+            const newestTask = delivering[0];
+            const lastSeenId = wx.getStorageSync('lastSeenRiderOrderId');
+            if (newestTask.id !== lastSeenId) {
+                audio.playNotification('new_task');
+                this.setData({
+                    showNewTaskAlert: true,
+                    newTaskOrderId: newestTask.id
+                });
+                wx.setStorageSync('lastSeenRiderOrderId', newestTask.id);
+            }
+        }
+    },
+
+    switchTab(e) {
+        const tab = e.currentTarget.dataset.tab;
+        this.setData({ currentTab: tab }, () => {
+            this.loadTasks();
+        });
+    },
+
+    closeAlert() {
+        this.setData({ showNewTaskAlert: false });
+    },
+
+    goDetail(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.navigateTo({ url: `/pages/order-detail/order-detail?id=${id}` });
     },
 
     openMap(e) {
@@ -91,5 +126,7 @@ Page({
                 this.loadTasks();
             }
         }, 800);
-    }
+    },
+
+    stopBubble() {}
 });

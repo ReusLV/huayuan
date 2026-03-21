@@ -41,15 +41,13 @@
       <text class="menu-icon">🎫</text>
       <text class="menu-label">水票预订</text>
     </view>
-    <view class="menu-item">
-      <button class="contact-btn-hidden" open-type="contact">
-        <text class="menu-icon">💬</text>
-        <text class="menu-label">在线客服</text>
-      </button>
-    </view>
     <view class="menu-item" bindtap="callService">
       <text class="menu-icon">📞</text>
       <text class="menu-label">电话联系</text>
+    </view>
+    <view class="menu-item" bindtap="goAddress">
+      <text class="menu-icon">📍</text>
+      <text class="menu-label">管理地址</text>
     </view>
     <view class="menu-item" bindtap="goFeedback">
       <text class="menu-icon">📝</text>

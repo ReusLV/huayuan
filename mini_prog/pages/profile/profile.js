@@ -88,6 +88,14 @@ Page({
         }
         wx.navigateTo({ url: '/pages/feedback/feedback' });
     },
+    
+    goAddress() {
+        if (!this.data.userInfo) {
+            wx.showToast({ title: '请先登录', icon: 'none' });
+            return;
+        }
+        wx.navigateTo({ url: '/pages/address/address' });
+    },
 
     goWorkspace() {
         if (this.data.role === 'manager') {

@@ -1,5 +1,14 @@
 <!--pages/manager/dashboard/dashboard.wxml-->
 <view class="page-dashboard {{darkMode ? 'dark' : ''}}">
+  <!-- New Order Notification Banner -->
+  <view class="notification-banner" wx:if="{{showNewOrderAlert}}">
+    <view class="banner-content">
+      <text class="banner-icon">🔔</text>
+      <text class="banner-text">您有新的待处理订单 (#{{newOrderId}})</text>
+    </view>
+    <view class="banner-btn" bindtap="closeAlert">我知道了</view>
+  </view>
+
   <view class="dash-header">
     <text class="store-name">华源水业总店</text>
     <text class="dash-date">{{currentDate}}</text>

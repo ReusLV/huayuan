@@ -2,11 +2,23 @@
 <view class="page-order {{darkMode ? 'dark' : ''}}">
   <view class="order-header">
     <text class="order-title">📋 确认订单</text>
-    <text class="order-tip">确认信息后提交，配送员上门时付款</text>
+    <text class="order-tip">{{payMethod === 'cod' ? '确认信息后提交，配送员上门时付款' : '请确认您的配送信息与订单项'}}</text>
+  </view>
+
+  <!-- 配送/自提 切换 -->
+  <view class="shipping-method-card card">
+    <view class="method-item {{shippingMethod === 'delivery' ? 'active' : ''}}" bindtap="switchShipping" data-method="delivery">
+      <text class="method-icon">🚚</text>
+      <text>配送上门</text>
+    </view>
+    <view class="method-item {{shippingMethod === 'pickup' ? 'active' : ''}}" bindtap="switchShipping" data-method="pickup">
+      <text class="method-icon">🏪</text>
+      <text>到店自提</text>
+    </view>
   </view>
 
   <!-- 收货地址 -->
-  <view class="address-section card" bindtap="chooseAddress">
+  <view class="address-section card" bindtap="chooseAddress" wx:if="{{shippingMethod === 'delivery'}}">
     <view class="address-content" wx:if="{{selectedAddress}}">
       <view class="addr-row">
         <text class="addr-name">{{selectedAddress.name}}</text>
@@ -21,8 +33,28 @@
     <text class="addr-arrow">›</text>
   </view>
 
-  <!-- 配送时段 -->
-  <view class="slot-section card">
+  <!-- 自提时显示的店铺地址 -->
+  <view class="address-section card" wx:else>
+    <view class="address-content">
+      <view class="addr-row">
+        <text class="addr-name">华源水业 (自提点)</text>
+      </view>
+      <text class="addr-detail">鹤山市沙坪街道新升苑18号</text>
+      <text class="addr-detail" style="font-size: 22rpx; color: #999; margin-top: 8rpx;">营业时间: 08:30 - 20:30</text>
+    </view>
+  </view>
+
+  <!-- 配送日期与时段 -->
+  <view class="slot-section card" wx:if="{{shippingMethod === 'delivery'}}">
+    <text class="slot-label">配送日期</text>
+    <view class="slot-list" style="margin-bottom: 20rpx;">
+      <view class="slot-chip {{dateIndex === index ? 'active' : ''}}"
+            wx:for="{{deliveryDates}}" wx:key="index"
+            bindtap="selectDate" data-index="{{index}}">
+        {{item}}
+      </view>
+    </view>
+
     <text class="slot-label">配送时段</text>
     <view class="slot-list">
       <view class="slot-chip {{slotIndex === index ? 'active' : ''}}"
@@ -65,13 +97,9 @@
       <text>¥{{productTotal}}</text>
     </view>
     <view class="summary-row">
-      <text>配送费 <text class="cod-hint">(距离: {{distance}}km)</text></text>
+      <text>配送费</text>
       <text wx:if="{{deliveryFee === 0}}">免费</text>
       <text wx:else>+¥{{deliveryFee}}</text>
-    </view>
-    <view class="summary-row" wx:if="{{floorFee > 0}}">
-      <text>楼层费</text>
-      <text>+¥{{floorFee}}</text>
     </view>
     <view class="summary-row" bindtap="chooseCoupon">
       <text>优惠券</text>
@@ -81,12 +109,21 @@
         <text class="addr-arrow" style="margin-left: 10rpx;">›</text>
       </view>
     </view>
-    <view class="summary-row" bindtap="choosePaymentMethod">
-      <text>付款方式</text>
-      <view class="picker-value">
-        <text class="cod-tag" wx:if="{{payMethod === 'cod'}}">到付（配送时付款）</text>
-        <text class="cod-tag wxpay-tag" wx:else>微信支付</text>
-        <text class="addr-arrow" style="margin-left: 10rpx;">›</text>
+
+    <view class="divider"></view>
+    
+    <!-- 付款方式选择 (直接切换) -->
+    <view class="payment-selector-wrap">
+      <text class="section-label">付款方式</text>
+      <view class="payment-chips">
+        <view class="pay-chip {{payMethod === 'wxpay' ? 'active' : ''}}" bindtap="selectPayment" data-id="wxpay">
+          <text class="chip-icon">💳</text>
+          <text>微信支付</text>
+        </view>
+        <view class="pay-chip {{payMethod === 'cod' ? 'active' : ''}}" bindtap="selectPayment" data-id="cod">
+          <text class="chip-icon">💰</text>
+          <text>货到付款</text>
+        </view>
       </view>
     </view>
     <view class="divider"></view>

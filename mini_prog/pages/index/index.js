@@ -14,18 +14,22 @@ Page({
             address: ''
         },
         stores: [
-            { id: 1, name: '华源水业总店', address: '鹤山市沙坪街道新升苑18号', latitude: 22.7651, longitude: 112.9645 },
-            { id: 2, name: '华源水业二店', address: '鹤山市沙坪街道文明路', latitude: 22.7711, longitude: 112.9699 }
+            { id: 1, name: '华源水业总店', address: '鹤山市沙坪街道新升苑18号', latitude: 22.7651, longitude: 112.9645 }
         ]
     },
 
     onLoad() {
+        this.refreshHomeData();
+        this.getStoreLocation();
+    },
+
+    refreshHomeData() {
+        const available = data.getAvailableProducts();
         this.setData({
-            hotProducts: data.products.slice(0, 6),
+            hotProducts: available.slice(0, 6),
             brands: data.brands,
             stats: data.stats
         });
-        this.getStoreLocation();
     },
 
     getStoreLocation() {
@@ -34,7 +38,6 @@ Page({
             success: (res) => {
                 const userLat = res.latitude;
                 const userLon = res.longitude;
-                // Simple distance calculation (mocking turf.js or similar)
                 let nearestStore = this.data.stores[0];
                 let minDistance = this.calculateDistance(userLat, userLon, nearestStore.latitude, nearestStore.longitude);
 
@@ -96,6 +99,7 @@ Page({
 
     onShow() {
         this.setData({ darkMode: app.getDarkMode() });
+        this.refreshHomeData();
         const count = data.getCartCount();
         if (count > 0) {
             wx.setTabBarBadge({ index: 2, text: String(count) });
@@ -131,6 +135,6 @@ Page({
     },
 
     goProfile() {
-        wx.navigateTo({ url: '/pages/profile/profile' });
+        wx.switchTab({ url: '/pages/profile/profile' });
     }
 });

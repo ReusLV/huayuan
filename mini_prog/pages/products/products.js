@@ -22,13 +22,7 @@ Page({
     refreshProducts() {
         const cart = data.getCart();
         const tab = this.data.activeTab;
-
-        let managerProducts = wx.getStorageSync('manager_products');
-        let availableProducts = data.products;
-
-        if (managerProducts && managerProducts.length > 0) {
-            availableProducts = managerProducts.filter(p => p.onSale);
-        }
+        const availableProducts = data.getAvailableProducts();
 
         const all = availableProducts.map(p => {
             const cartItem = cart.find(c => c.id === p.id);

@@ -24,7 +24,10 @@
     </view>
 
     <button class="btn-primary addr-add-btn" bindtap="showAddForm">+ 新增地址</button>
-    <button class="btn-outline addr-wx-btn" bindtap="importWxAddress">从微信导入地址</button>
+    <view class="addr-btn-group">
+      <button class="btn-outline addr-map-btn" bindtap="chooseLocationFromMap">地图快速选点</button>
+      <button class="btn-outline addr-wx-btn" bindtap="importWxAddress">从微信导入</button>
+    </view>
   </view>
 
   <!-- 编辑/新增表单 -->

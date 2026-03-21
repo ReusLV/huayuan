@@ -7,6 +7,7 @@
     <view class="tab-item {{activeTab === 'barrel' ? 'active' : ''}}" bindtap="switchTab" data-tab="barrel">桶装水</view>
     <view class="tab-item {{activeTab === 'bottle' ? 'active' : ''}}" bindtap="switchTab" data-tab="bottle">支装水</view>
     <view class="tab-item {{activeTab === 'ticket' ? 'active' : ''}}" bindtap="switchTab" data-tab="ticket">🎫 水票</view>
+    <view class="tab-item {{activeTab === 'accessory' ? 'active' : ''}}" bindtap="switchTab" data-tab="accessory">💡 配件/押金</view>
   </view>
 
   <!-- 产品网格 -->

@@ -1,42 +1,46 @@
 <!--pages/tickets/tickets.wxml — 水票-->
 <view class="page-tickets {{darkMode ? 'dark' : ''}}">
-  <!-- 我的水票 -->
-  <view class="section" wx:if="{{myTickets.length > 0}}">
-    <view class="section-title">我的水票</view>
-    <view class="ticket-list">
-      <view class="ticket-card card" wx:for="{{myTickets}}" wx:key="id">
-        <view class="ticket-info-left">
-          <text class="ticket-name">{{item.name}}</text>
-          <text class="ticket-volume">总计：{{item.totalBought}}张 | 已用：{{item.usedCount}}张</text>
-          <text class="ticket-volume">有效期至：{{item.expireTime}}</text>
-        </view>
-        <view class="ticket-remain">
-          <text class="remain-num">{{item.totalBought - item.usedCount}}</text>
-          <text class="remain-text">剩余(张)</text>
+  <view class="tickets-header">
+    <view class="badge">特惠套餐</view>
+    <view class="section-title">购买水票</view>
+    <view class="section-subtitle">买 10 张起送，系统自动计算配送/自提赠送数。</view>
+  </view>
+
+  <view class="ticket-list">
+    <view class="ticket-card card" wx:for="{{tickets}}" wx:key="id">
+      <view class="ticket-promo" wx:if="{{item.promo}}">{{item.promo}}</view>
+      <view class="ticket-icon-wrap">
+        <text class="ticket-icon">🎫</text>
+      </view>
+      <view class="ticket-info-right">
+        <text class="ticket-name">{{item.name}}</text>
+        <text class="ticket-desc" style="font-size: 24rpx; color: #999; margin-bottom: 12rpx;">{{item.desc}}</text>
+        <view class="ticket-price-row">
+          <view class="price-wrap">
+            <text class="price price-large">¥{{item.price}}</text>
+            <text class="price-unit">/张</text>
+          </view>
+          
+          <!-- Quantity Control -->
+          <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}" wx:if="{{!item.cartQty}}" style="font-size: 24rpx; padding: 12rpx 24rpx;">加入购物车</view>
+          <view class="quantity-control" wx:else>
+            <view class="quantity-btn" catchtap="decrease" data-id="{{item.id}}">−</view>
+            <text class="quantity-num">{{item.cartQty}}</text>
+            <view class="quantity-btn qty-plus" catchtap="increase" data-id="{{item.id}}">+</view>
+          </view>
         </view>
       </view>
     </view>
   </view>
 
-  <view class="tickets-header" style="margin-top: 40rpx;">
-    <view class="badge">特惠套餐</view>
-    <view class="section-title">购买水票套餐</view>
-    <view class="section-subtitle">买得多送得多，最高买10送10。</view>
-  </view>
-
-  <view class="ticket-list">
-    <view class="ticket-card card" wx:for="{{tickets}}" wx:key="name">
-      <view class="ticket-promo" wx:if="{{item.promo}}">{{item.promo}}</view>
-      <view class="ticket-icon-wrap">
-        <text class="ticket-icon">🎫</text>
+  <!-- 我的待收水票 (Simplified from order data or stored purchase) -->
+  <view class="section" wx:if="{{myTickets.length > 0}}">
+    <view class="section-title">订购记录</view>
+    <view class="ticket-list mini">
+      <view class="ticket-log-item card" wx:for="{{myTickets}}" wx:key="id">
+        <text class="log-name">{{item.name}}</text>
+        <text class="log-info">{{item.totalBought}}张 | {{item.buyTime}}</text>
       </view>
-      <text class="ticket-name">{{item.name}}</text>
-      <text class="ticket-volume">规格：{{item.volume}}</text>
-      <view class="ticket-price-wrap">
-        <text class="price price-large">¥{{item.price}}</text>
-        <text class="price-unit">/张</text>
-      </view>
-      <button class="btn-primary ticket-btn" bindtap="buyTicket" data-ticket="{{encodeURIComponent(JSON.stringify(item))}}">立即购买</button>
     </view>
   </view>
 
@@ -45,4 +49,18 @@
   </view>
 
   <button class="btn-primary ticket-call-btn" bindtap="callService">📞 拨打客服热线</button>
+
+  <!-- Sticky Cart Bar -->
+  <view class="ticket-cart-bar safe-bottom" wx:if="{{cartCount > 0}}" bindtap="goCart">
+    <view class="cart-bar-left">
+      <view class="cart-icon-wrap">
+        <text class="cart-badge">{{cartCount}}</text>
+        <text style="font-size: 44rpx;">🛒</text>
+      </view>
+      <text class="cart-bar-text">已加入购物车</text>
+    </view>
+    <view class="cart-bar-btn">去结算 ＞</view>
+  </view>
+
+  <view style="height: {{cartCount > 0 ? '180rpx' : '40rpx'}};"></view>
 </view>

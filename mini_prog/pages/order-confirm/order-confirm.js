@@ -13,16 +13,14 @@ Page({
         slotIndex: 0,
         darkMode: false,
         deliveryFee: 0,
-        floorFee: 0,
-        floorFee: 0,
-        distance: 0,
-        floor: 1,
-        floorsWithElevator: true, // simplified logic for demo, usually requested from address
-        baseDeliveryFee: 0, // Mock settings
         payMethod: 'wxpay', // wxpay | cod
         couponDiscount: 0,
         availableCoupons: [],
-        selectedCoupon: null
+        selectedCoupon: null,
+        deliveryDates: ['今天', '明天'],
+        dateIndex: 0,
+        shippingMethod: 'delivery', // delivery | pickup
+        productTotal: 0
     },
 
     onLoad() {
@@ -36,7 +34,8 @@ Page({
             cartItems,
             productTotal,
             totalCount,
-            selectedAddress
+            selectedAddress,
+            deliveryDates: ['今天', '明天']
         });
 
         this.calculateFees(selectedAddress);
@@ -71,48 +70,33 @@ Page({
     },
 
     calculateFees(address) {
-        if (!address) return;
+        // 1. Fixed Delivery Fee (Flat 10 RMB for all deliveries, 0 if pickup)
+        let dFee = this.data.shippingMethod === 'pickup' ? 0 : 10;
 
-        // 1. Calculate Distance (Mock Store Location: 22.7651, 112.9645)
-        // Note: For real app, address should have lat/lon. Here we mock a random distance 1-8km
-        const calculatedDistance = address.distance || Math.floor(Math.random() * 8) + 1;
-
-        // 2. Base Delivery Fee (Flat 10 RMB)
-        let dFee = 10;
-
-        // 3. Floor Fee (Mocking address floor request, usually stored in address)
-        let fFee = 0;
-        const hasElevator = address.hasElevator ?? true; // Default to true
-        const floor = address.floor || 1;
-        if (!hasElevator && floor >= 4) {
-            fFee = (floor - 3) * 1; // e.g., 1 RMB per floor from 4th floor
-        }
-
-        // 4. Update overall total
+        // 2. Update overall total
+        const productTotal = data.getCartTotal();
         let discount = this.data.selectedCoupon ? this.data.selectedCoupon.discount : 0;
-        let finalPrice = (this.data.productTotal + dFee + fFee - discount).toFixed(2);
+        let finalPrice = (productTotal + dFee - discount).toFixed(2);
         if (finalPrice < 0) finalPrice = 0;
 
         this.setData({
-            distance: calculatedDistance,
+            productTotal: productTotal.toFixed(2),
             deliveryFee: dFee,
-            floorFee: fFee,
             couponDiscount: discount,
             totalPrice: finalPrice
         });
     },
 
-    choosePaymentMethod() {
-        wx.showActionSheet({
-            itemList: ['微信支付在线付', '货到付款 (现金/转账)'],
-            success: (res) => {
-                if (res.tapIndex === 0) {
-                    this.setData({ payMethod: 'wxpay' });
-                } else {
-                    this.setData({ payMethod: 'cod' });
-                }
-            }
+    switchShipping(e) {
+        const method = e.currentTarget.dataset.method;
+        this.setData({ shippingMethod: method }, () => {
+            this.calculateFees(this.data.selectedAddress);
         });
+    },
+
+    selectPayment(e) {
+        const id = e.currentTarget.dataset.id;
+        this.setData({ payMethod: id });
     },
 
     chooseCoupon() {
@@ -140,14 +124,18 @@ Page({
         this.setData({ slotIndex: e.currentTarget.dataset.index });
     },
 
+    selectDate(e) {
+        this.setData({ dateIndex: e.currentTarget.dataset.index });
+    },
+
     chooseAddress() {
         wx.navigateTo({ url: '/pages/address/address?select=1' });
     },
 
     submitOrder() {
-        const { cartItems, totalPrice, totalCount, selectedAddress, deliverySlots, slotIndex, remark, payMethod, deliveryFee, floorFee, selectedCoupon } = this.data;
+        const { cartItems, totalPrice, totalCount, selectedAddress, deliverySlots, slotIndex, deliveryDates, dateIndex, shippingMethod, remark, payMethod, deliveryFee, floorFee, selectedCoupon } = this.data;
 
-        if (!selectedAddress) {
+        if (shippingMethod === 'delivery' && !selectedAddress) {
             wx.showToast({ title: '请选择收货地址', icon: 'none' });
             return;
         }
@@ -161,9 +149,9 @@ Page({
                 subtotal: item.subtotal,
                 imageUrl: item.imageUrl
             })),
-            address: selectedAddress,
-            deliverySlot: deliverySlots[slotIndex],
-            remark,
+            address: shippingMethod === 'delivery' ? selectedAddress : { name: '总店 (自提)', address: '鹤山市沙坪街道新升苑18号', phone: '0750-8811111' },
+            deliverySlot: shippingMethod === 'delivery' ? `${deliveryDates[dateIndex]} ${deliverySlots[slotIndex]}` : '到店自提',
+            remark: shippingMethod === 'pickup' ? `【自提】${remark}` : remark,
             totalPrice: parseFloat(totalPrice),
             totalCount,
             deliveryFee,
@@ -176,7 +164,7 @@ Page({
             data.clearCart();
             wx.showModal({
                 title: '订单已提交 ✅',
-                content: `订单号：${order.id}\n配送时段：${order.deliverySlot}\n付款方式：${order.payMethod}\n\n配送员将在约定时段上门，如需加急可拨打客服电话。`,
+                content: `订单号：${order.id}\n${shippingMethod === 'delivery' ? '配送时段：' + order.deliverySlot : '自提订单'}\n付款方式：${order.payMethod}\n\n${shippingMethod === 'delivery' ? '配送员将在约定时段上门，如需加急可拨打客服电话。' : '请凭订单号到店取货。'}`,
                 confirmText: '查看订单',
                 cancelText: '继续购物',
                 success: (res) => {

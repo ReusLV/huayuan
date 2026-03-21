@@ -32,6 +32,11 @@
       "desc": "你的位置信息将用于自动匹配附近可配送的门店"
     }
   },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation",
+    "chooseAddress"
+  ],
   "tabBar": {
     "color": "#999999",
     "selectedColor": "#4A90E2",

@@ -6,7 +6,8 @@ Page({
     data: {
         tickets: [],
         myTickets: [],
-        darkMode: false
+        darkMode: false,
+        cartCount: 0
     },
 
     onLoad() {
@@ -23,60 +24,67 @@ Page({
     },
 
     onShow() {
-        this.setData({
-            darkMode: app.getDarkMode(),
-            myTickets: data.getMyTickets()
+        this.setData({ darkMode: app.getDarkMode() });
+        this.refreshTickets();
+    },
+
+    refreshTickets() {
+        const cart = data.getCart();
+        const tickets = data.products.filter(p => p.category === 'ticket').map(p => {
+            const cartItem = cart.find(c => c.id === p.id);
+            return { ...p, cartQty: cartItem ? cartItem.quantity : 0 };
         });
+        const currentCount = data.getCartCount();
+        this.setData({ 
+            tickets,
+            myTickets: data.getMyTickets(),
+            cartCount: currentCount
+        });
+        this.updateBadge();
+    },
+
+    updateBadge() {
+        const count = data.getCartCount();
+        if (count > 0) {
+            wx.setTabBarBadge({ index: 2, text: String(count) });
+        } else {
+            wx.removeTabBarBadge({ index: 2 });
+        }
+    },
+
+    addToCart(e) {
+        const id = e.currentTarget.dataset.id;
+        data.addToCart(id, 1);
+        this.refreshTickets();
+    },
+
+    increase(e) {
+        const id = e.currentTarget.dataset.id;
+        data.addToCart(id, 1);
+        this.refreshTickets();
+    },
+
+    decrease(e) {
+        const id = e.currentTarget.dataset.id;
+        const cart = data.getCart();
+        const item = cart.find(c => c.id === id);
+        if (item && item.quantity > 1) {
+            data.updateQuantity(id, item.quantity - 1);
+        } else {
+            data.removeFromCart(id);
+        }
+        this.refreshTickets();
     },
 
     buyTicket(e) {
-        if (!app.globalData.userInfo) {
-            wx.showModal({
-                title: '提示',
-                content: '购买水票需要先在"我的"页面登录。',
-                success: (res) => {
-                    if (res.confirm) {
-                        wx.switchTab({ url: '/pages/profile/profile' });
-                    }
-                }
-            });
-            return;
-        }
-
-        const ticketStr = e.currentTarget.dataset.ticket;
-        const ticket = JSON.parse(decodeURIComponent(ticketStr));
-
-        wx.showActionSheet({
-            itemList: ['购买10张(送4张)', '购买20张(送8张)', '购买30张(送12张)'],
-            success: (res) => {
-                let buyCount = 10;
-                if (res.tapIndex === 1) buyCount = 20;
-                if (res.tapIndex === 2) buyCount = 30;
-
-                const totalPrice = ticket.price * buyCount;
-
-                wx.showModal({
-                    title: '确认购买',
-                    content: `您将购买：${ticket.name}\n数量：${buyCount}张(+赠票)\n总价：¥${totalPrice}`,
-                    success: (modalRes) => {
-                        if (modalRes.confirm) {
-                            // Mock Payment
-                            wx.showLoading({ title: '支付中...' });
-                            setTimeout(() => {
-                                wx.hideLoading();
-                                ticket.buyCount = buyCount;
-                                data.buyTicket(ticket);
-                                this.setData({ myTickets: data.getMyTickets() });
-                                wx.showToast({ title: '购买成功', icon: 'success' });
-                            }, 1000);
-                        }
-                    }
-                });
-            }
-        });
+        // Redundant with addToCart now, but keeping as placeholder if needed
     },
 
     callService() {
         wx.makePhoneCall({ phoneNumber: '07508811111' });
+    },
+
+    goCart() {
+        wx.switchTab({ url: '/pages/cart/cart' });
     }
 });
