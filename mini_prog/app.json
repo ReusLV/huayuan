@@ -33,7 +33,7 @@
     }
   },
   "requiredPrivateInfos": [
-    "getLocation",
+    "getFuzzyLocation",
     "chooseLocation",
     "chooseAddress"
   ],

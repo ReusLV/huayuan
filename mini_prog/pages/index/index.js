@@ -33,7 +33,7 @@ Page({
     },
 
     getStoreLocation() {
-        wx.getLocation({
+        wx.getFuzzyLocation({
             type: 'wgs84',
             success: (res) => {
                 const userLat = res.latitude;
