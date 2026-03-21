@@ -97,6 +97,18 @@ Page({
         });
     },
 
+    navToStore() {
+        // Find current store coordinates from stores array
+        const store = this.data.stores.find(s => s.name === this.data.currentStore.name) || this.data.stores[0];
+        wx.openLocation({
+            latitude: store.latitude,
+            longitude: store.longitude,
+            name: store.name,
+            address: store.address,
+            scale: 15
+        });
+    },
+
     onShow() {
         this.setData({ darkMode: app.getDarkMode() });
         this.refreshHomeData();

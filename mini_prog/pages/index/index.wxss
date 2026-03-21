@@ -41,6 +41,21 @@
   margin-top: 4rpx;
 }
 
+.store-right {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.store-nav {
+  font-size: 24rpx;
+  color: #2ecc71;
+  font-weight: 600;
+  background: rgba(46, 204, 113, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
 .store-switch {
   font-size: 24rpx;
   color: #4A90E2;

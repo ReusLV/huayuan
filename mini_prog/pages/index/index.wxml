@@ -11,7 +11,10 @@
         <text class="store-distance" wx:if="{{currentStore.distance}}">距您 {{currentStore.distance}}</text>
       </view>
     </view>
-    <view class="store-switch">切换门店 ＞</view>
+    <view class="store-right">
+      <view class="store-nav" catchtap="navToStore">🗺️ 导航</view>
+      <view class="store-switch">切换 ＞</view>
+    </view>
   </view>
 
   <!-- Hero Banner -->
