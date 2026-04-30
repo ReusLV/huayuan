@@ -238,44 +238,20 @@ page {
   width: calc(50% - 10rpx);
 }
 
-/* ====== 夜间模式切换按钮 ====== */
-.dark-toggle {
-  position: fixed;
-  bottom: calc(180rpx + env(safe-area-inset-bottom));
-  right: 32rpx;
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  font-size: 40rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.3);
-}
-
-.dark .dark-toggle {
-  background: rgba(44, 44, 46, 0.7);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
 /* ====== 夜间模式 (class-based) ====== */
 .dark {
-  --water-blue: #5DA0F0;
-  --water-light: rgba(93,160,240,0.15);
-  --water-dark: #4A90E2;
-  --text-primary: #E8E8E8;
-  --text-secondary: #AAAAAA;
-  --text-muted: #777777;
-  --bg-white: #1C1C1E;
-  --bg-card: #2C2C2E;
-  --border-color: #3A3A3C;
-  --shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
-  background-color: #111111;
-  color: #E8E8E8;
+  --water-blue: #60A5FA; /* Soft Blue accent for Nordic Gray theme */
+  --water-light: rgba(96, 165, 250, 0.15);
+  --water-dark: #3B82F6;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --bg-white: #334155;
+  --bg-card: #475569;
+  --border-color: #64748B;
+  --shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.25);
+  background-color: #1E293B;
+  color: #F8FAFC;
 }
 
 .dark .btn-primary {
@@ -300,11 +276,6 @@ page {
 
 .dark image {
   opacity: 0.92;
-}
-
-.dark .dark-toggle {
-  background: #2C2C2E;
-  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.4);
 }
 
 .dark .tab-item.active {

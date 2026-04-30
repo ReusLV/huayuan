@@ -1,6 +1,6 @@
 // pages/manager/dashboard/dashboard.js
 const app = getApp();
-const data = require('../../../utils/data.js');
+const data = require('../../../utils/data.js'); // Assuming you might still need this occasionally
 const audio = require('../../../utils/audio.js');
 
 Page({
@@ -16,7 +16,9 @@ Page({
     },
 
     onShow() {
-        if (app.globalData.role !== 'manager') {
+        // 先用缓存值快速判断
+        const cachedRole = app.globalData.role || wx.getStorageSync('userRole') || 'user';
+        if (cachedRole !== 'manager') {
             wx.showModal({
                 title: '无权限',
                 content: '您不是门店管理员，无法访问此页面',
@@ -26,43 +28,97 @@ Page({
             return;
         }
 
+        this.setData({ darkMode: app.getDarkMode() });
+        this.loadDashboardData();
+
+        // 等待云端认证确认（防止缓存被篡改）
+        app.onAuthReady((result) => {
+            if (result.role !== 'manager') {
+                wx.showModal({
+                    title: '权限已变更',
+                    content: '您的管理员权限已被取消',
+                    showCancel: false,
+                    success: () => wx.navigateBack()
+                });
+            }
+        });
+    },
+
+    loadDashboardData() {
+        wx.showLoading({ title: '刷新数据...' });
         const now = new Date();
         const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-        // Get orders and calculate stats
-        const orders = data.getOrders();
-        // Since we are mocking, we just assume all orders are from "today" for the demo
-        const pendingOrders = orders.filter(o => o.status === 'pending');
+        wx.cloud.database().collection('orders')
+            .orderBy('createTime', 'desc')
+            .limit(100) 
+            .get()
+            .then(res => {
+                wx.hideLoading();
+                const orders = res.data.map(o => ({ ...o, id: o._id }));
+                
+                let todayCount = 0;
+                let todayRevenue = 0;
+                let pendingCount = 0;
+                const pendingOrders = [];
 
-        let revenue = 0;
-        orders.forEach(o => {
-            if (o.status !== 'cancelled') {
-                revenue += o.totalPrice;
-            }
-        });
+                orders.forEach(o => {
+                    const ct = o.createTime || '';
+                    let isToday = false;
+                    
+                    // 通用匹配 "2026-04-18", "2026/4/18", "2026年4月18日" 等格式，无视前后空格或特殊字符
+                    const match = ct.match(/(\d{4})[^\d]+(\d{1,2})[^\d]+(\d{1,2})/);
+                    
+                    if (match) {
+                        const orderY = parseInt(match[1], 10);
+                        const orderM = parseInt(match[2], 10);
+                        const orderD = parseInt(match[3], 10);
+                        if (orderY === now.getFullYear() && orderM === now.getMonth() + 1 && orderD === now.getDate()) {
+                            isToday = true;
+                        }
+                    } else if (ct.includes(dateStr)) {
+                        isToday = true; // 最后的兜底
+                    }
 
-        this.setData({
-            darkMode: app.getDarkMode(),
-            currentDate: dateStr,
-            todayOrders: orders.length,
-            todayRevenue: revenue.toFixed(2),
-            pendingCount: pendingOrders.length,
-            recentOrders: orders.slice(0, 3) // Top 3 most recent
-        });
+                    if (isToday) {
+                        todayCount++;
+                        // 包含 pending 等所有未被取消的单均计算入预期营业额
+                        if (o.status !== 'cancelled') {
+                            todayRevenue += parseFloat(o.totalPrice || 0);
+                        }
+                    }
 
-        // Check for new pending order
-        if (pendingOrders.length > 0) {
-            const newestPending = pendingOrders[0];
-            const lastSeenId = wx.getStorageSync('lastSeenManagerOrderId');
-            if (newestPending.id !== lastSeenId) {
-                audio.playNotification('new_order');
-                this.setData({
-                    showNewOrderAlert: true,
-                    newOrderId: newestPending.id
+                    if (o.status === 'pending') {
+                        pendingCount++;
+                        pendingOrders.push(o);
+                    }
                 });
-                wx.setStorageSync('lastSeenManagerOrderId', newestPending.id);
-            }
-        }
+
+                this.setData({
+                    currentDate: dateStr,
+                    todayOrders: todayCount,
+                    todayRevenue: todayRevenue.toFixed(2),
+                    pendingCount: pendingCount,
+                    recentOrders: orders.slice(0, 3) 
+                });
+
+                // Check for new pending order
+                if (pendingOrders.length > 0) {
+                    const newestPending = pendingOrders[0];
+                    const lastSeenId = wx.getStorageSync('lastSeenManagerOrderId');
+                    if (newestPending.id !== lastSeenId) {
+                        audio.playNotification('new_order');
+                        this.setData({
+                            showNewOrderAlert: true,
+                            newOrderId: newestPending.id
+                        });
+                        wx.setStorageSync('lastSeenManagerOrderId', newestPending.id);
+                    }
+                }
+            })
+            .catch(err => {
+                console.error('获取单据失败', err);
+            });
     },
 
     closeAlert() {
@@ -86,15 +142,6 @@ Page({
     },
 
     processOrder(e) {
-        const id = e.currentTarget.dataset.id;
-        wx.showActionSheet({
-            itemList: ['接单并分派配送员', '取消订单'],
-            success: (res) => {
-                if (res.tapIndex === 0) {
-                    wx.showToast({ title: '订单已接，等待配送', icon: 'success' });
-                    // Usually we would update status to confirmed or delivering here
-                }
-            }
-        });
+        wx.navigateTo({ url: '/pages/manager/orders/orders' });
     }
 });

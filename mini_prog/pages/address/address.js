@@ -64,6 +64,10 @@ Page({
         if (!formPhone.trim() || formPhone.length < 7) return wx.showToast({ title: '请输入正确电话', icon: 'none' });
         if (!formAddress.trim()) return wx.showToast({ title: '请输入地址', icon: 'none' });
 
+        if (!formAddress.includes('沙坪')) {
+            return wx.showToast({ title: '仅支持鹤山沙坪街道范围内配送', icon: 'none' });
+        }
+
         if (editingId) {
             data.updateAddress({ id: editingId, name: formName, phone: formPhone, address: formAddress, isDefault: this.data.addresses.find(a => a.id === editingId).isDefault });
         } else {

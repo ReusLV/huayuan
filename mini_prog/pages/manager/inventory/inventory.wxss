@@ -85,3 +85,13 @@
 
 .text-success { color: #2ecc71; }
 .text-danger { color: #ff4d4f; }
+
+.btn-edit {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  background: var(--water-light);
+  color: var(--water-blue);
+  border-radius: 30rpx;
+  margin: 0;
+  line-height: 1.5;
+}

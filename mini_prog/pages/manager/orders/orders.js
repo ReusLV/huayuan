@@ -7,11 +7,15 @@ Page({
         darkMode: false,
         currentTab: 'all', // all | pending | delivering
         allOrders: [],
-        filteredOrders: []
+        filteredOrders: [],
+        searchQuery: '',
+        searchDate: ''
     },
 
     onShow() {
-        if (app.globalData.role !== 'manager') {
+        // 先用缓存值快速判断
+        const cachedRole = app.globalData.role || wx.getStorageSync('userRole') || 'user';
+        if (cachedRole !== 'manager') {
             wx.showModal({
                 title: '无权限',
                 content: '您不是门店管理员',
@@ -23,18 +27,42 @@ Page({
 
         this.setData({ darkMode: app.getDarkMode() });
         this.loadOrders();
+
+        // 等待云端认证确认
+        app.onAuthReady((result) => {
+            if (result.role !== 'manager') {
+                wx.showModal({
+                    title: '权限已变更',
+                    content: '您的管理员权限已被取消',
+                    showCancel: false,
+                    success: () => wx.navigateBack()
+                });
+            }
+        });
     },
 
     loadOrders() {
-        // Need newest orders first
-        const orders = data.getOrders().slice().reverse();
-        // For admin, we don't filter out cancelled entirely but let's hide them from default view for simplicity unless they want to see all
-
-        this.setData({ allOrders: orders }, this.filterOrders);
+        wx.showLoading({ title: '加载中...' });
+        wx.cloud.database().collection('orders')
+            .orderBy('createTime', 'desc')
+            .get()
+            .then(res => {
+                wx.hideLoading();
+                const orders = res.data.map(order => ({
+                    ...order,
+                    id: order._id
+                }));
+                this.setData({ allOrders: orders }, this.filterOrders);
+            })
+            .catch(err => {
+                wx.hideLoading();
+                console.error('【云开发】获取订单失败', err);
+                wx.showToast({ title: '加载失败', icon: 'none' });
+            });
     },
 
     filterOrders() {
-        const { currentTab, allOrders } = this.data;
+        const { currentTab, allOrders, searchQuery, searchDate } = this.data;
         let filtered = [];
 
         if (currentTab === 'all') {
@@ -42,10 +70,48 @@ Page({
         } else if (currentTab === 'pending') {
             filtered = allOrders.filter(o => o.status === 'pending');
         } else if (currentTab === 'delivering') {
-            filtered = allOrders.filter(o => o.status === 'delivering');
+            filtered = allOrders.filter(o => o.status === 'delivering' || o.status === 'pending_pool');
+        }
+
+        if (searchQuery) {
+            const query = searchQuery.toLowerCase();
+            filtered = filtered.filter(o => {
+                const addrStr = (o.address && o.address.address) ? o.address.address.toLowerCase() : '';
+                const phoneStr = (o.address && o.address.phone) ? o.address.phone : '';
+                return addrStr.includes(query) || phoneStr.includes(query);
+            });
+        }
+
+        if (searchDate) {
+            const parts = searchDate.split('-'); 
+            const y = parts[0];
+            const m1 = parts[1];
+            const m2 = parseInt(parts[1], 10).toString();
+            const d1 = parts[2];
+            const d2 = parseInt(parts[2], 10).toString();
+
+            filtered = filtered.filter(o => {
+                const ct = o.createTime || '';
+                return ct.includes(`${y}-${m1}-${d1}`) || 
+                       ct.includes(`${y}/${m1}/${d1}`) || 
+                       ct.includes(`${y}/${m2}/${d2}`) ||
+                       ct.includes(`${y}-${m2}-${d2}`);
+            });
         }
 
         this.setData({ filteredOrders: filtered });
+    },
+
+    onSearchInput(e) {
+        this.setData({ searchQuery: e.detail.value }, this.filterOrders);
+    },
+
+    onDateChange(e) {
+        this.setData({ searchDate: e.detail.value }, this.filterOrders);
+    },
+
+    clearDate(e) {
+        this.setData({ searchDate: '' }, this.filterOrders);
     },
 
     switchTab(e) {
@@ -65,56 +131,111 @@ Page({
     dispatchOrder(e) {
         const id = e.currentTarget.dataset.id;
         wx.showActionSheet({
-            itemList: ['直接派单给常用骑手', '广播到抢单大厅'],
+            itemList: ['选择指定骑手派单', '广播到抢单大厅'],
             success: (res) => {
-                const method = res.tapIndex === 0 ? '指定配送' : '大厅抢单';
-                wx.showModal({
-                    title: '配单确认',
-                    content: `是否确认使用 [${method}] 处理订单 ${id}？`,
-                    success: (modalRes) => {
-                        if (modalRes.confirm) {
-                            this.changeOrderStatus(id, 'delivering');
-                            wx.showToast({ title: '已派单', icon: 'success' });
+                if (res.tapIndex === 0) {
+                    // 从云端获取可用骑手列表
+                    wx.showLoading({ title: '加载骑手...' });
+                    wx.cloud.database().collection('authorized_staff')
+                        .where({ role: 'rider', active: true })
+                        .get()
+                        .then(riderRes => {
+                            wx.hideLoading();
+                            const riders = riderRes.data;
+                            if (riders.length === 0) {
+                                wx.showToast({ title: '没有可用骑手', icon: 'none' });
+                                return;
+                            }
+                            const riderNames = riders.map(r => r.name);
+                            wx.showActionSheet({
+                                itemList: riderNames,
+                                success: (riderChoice) => {
+                                    const selected = riders[riderChoice.tapIndex];
+                                    this.changeOrderStatus(id, 'delivering', {
+                                        riderName: selected.name,
+                                        riderPhone: selected.phone,
+                                        riderOpenid: selected.openid
+                                    });
+                                    wx.showToast({ title: '已派发给' + selected.name, icon: 'success' });
+                                }
+                            });
+                        })
+                        .catch(err => {
+                            wx.hideLoading();
+                            console.error('获取骑手列表失败', err);
+                            wx.showToast({ title: '加载失败', icon: 'none' });
+                        });
+                } else if (res.tapIndex === 1) {
+                    wx.showModal({
+                        title: '配单确认',
+                        content: `是否确认将订单 ${id} 放入大厅供全部骑手抢单？`,
+                        success: (modalRes) => {
+                            if (modalRes.confirm) {
+                                this.changeOrderStatus(id, 'pending_pool');
+                                wx.showToast({ title: '已放入抢单大厅', icon: 'success' });
+                            }
                         }
-                    }
-                });
-            }
-        });
-    },
-
-    viewRiderInfo() {
-        wx.showModal({
-            title: '骑手信息',
-            content: '骑手：王师傅\n电话：13900001111\n状态：正在赶往目的地',
-            confirmText: '呼叫骑手',
-            cancelText: '关闭',
-            success: (res) => {
-                if (res.confirm) {
-                    wx.makePhoneCall({ phoneNumber: '13900001111' });
+                    });
                 }
             }
         });
     },
 
-    changeOrderStatus(orderId, newStatus) {
-        // Find and update the order in memory, then save
-        const orders = wx.getStorageSync('orders') || [];
-        const orderIndex = orders.findIndex(o => o.id === orderId);
+    viewRiderInfo(e) {
+        const id = e.currentTarget.dataset.id;
+        const order = this.data.allOrders.find(o => o.id === id);
+        const riderInfo = order && order.riderInfo ? order.riderInfo : { riderName: '王师傅', riderPhone: '13900001111' };
+        
+        wx.showModal({
+            title: '骑手信息',
+            content: `骑手：${riderInfo.riderName}\n电话：${riderInfo.riderPhone}\n状态：正在赶往目的地`,
+            confirmText: '呼叫骑手',
+            cancelText: '关闭',
+            success: (res) => {
+                if (res.confirm) {
+                    wx.makePhoneCall({ phoneNumber: riderInfo.riderPhone });
+                }
+            }
+        });
+    },
 
-        if (orderIndex !== -1) {
-            orders[orderIndex].status = newStatus;
-
-            // Map text
-            const statusMap = {
-                'pending': '等待处理',
-                'delivering': '配送中',
-                'completed': '已完成',
-                'cancelled': '已取消'
-            };
-            orders[orderIndex].statusText = statusMap[newStatus];
-
-            wx.setStorageSync('orders', orders);
-            this.loadOrders(); // Reload the list
+    changeOrderStatus(orderId, newStatus, riderInfo = null) {
+        const db = wx.cloud.database();
+        const statusMap = {
+            'pending': '等待处理',
+            'pending_pool': '大厅待抢单',
+            'delivering': '配送中',
+            'completed': '已完成',
+            'cancelled': '已取消'
+        };
+        
+        wx.showLoading({ title: '更新中...' });
+        let updateData = {
+            status: newStatus,
+            statusText: statusMap[newStatus]
+        };
+        if (riderInfo) {
+            updateData.riderInfo = riderInfo;
         }
+
+        wx.cloud.callFunction({
+            name: 'updateOrderStatus',
+            data: {
+                orderId: orderId,
+                updateData: updateData
+            }
+        }).then(res => {
+            wx.hideLoading();
+            if (res.result && res.result.success) {
+                this.loadOrders();
+            } else {
+                wx.showToast({ title: '无更新权限', icon: 'none' });
+                console.error(res.result);
+            }
+        }).catch(err => {
+            wx.hideLoading();
+            console.error('调用云函数失败', err);
+            wx.showToast({ title: '网络错误或未配置', icon: 'none' });
+        });
     }
 });

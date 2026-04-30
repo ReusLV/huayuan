@@ -1,7 +1,5 @@
 <!--pages/orders/orders.wxml — 订单列表-->
 <view class="page-orders {{darkMode ? 'dark' : ''}}">
-  <!-- 暗色模式切换 -->
-  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
 
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{orders.length === 0}}">

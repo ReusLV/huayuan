@@ -9,7 +9,9 @@ Page({
         darkMode: false,
         userInfo: null,
         userPhone: null,
-        role: 'user'
+        role: 'user',
+        staffInfo: null,
+        authLoading: true  // 等待云端认证完成
     },
 
     onLoad() {
@@ -21,15 +23,27 @@ Page({
     },
 
     onShow() {
+        // 先从 globalData / Storage 快速渲染
+        const cachedRole = app.globalData.role || wx.getStorageSync('userRole') || 'user';
+        const cachedStaffInfo = app.globalData.staffInfo || wx.getStorageSync('staffInfo') || null;
+
         this.setData({
             darkMode: app.getDarkMode(),
             userInfo: app.globalData.userInfo,
             userPhone: wx.getStorageSync('userPhone') || null,
-            role: wx.getStorageSync('userRole') || 'user'
+            role: cachedRole,
+            staffInfo: cachedStaffInfo,
+            authLoading: !app.globalData.openid  // 如果 openid 还没拿到则还在加载
         });
 
-        // Sync role
-        app.globalData.role = this.data.role;
+        // 注册云端认证回调，认证完成后刷新角色
+        app.onAuthReady((result) => {
+            this.setData({
+                role: result.role,
+                staffInfo: result.staffInfo,
+                authLoading: false
+            });
+        });
 
         const count = data.getCartCount();
         if (count > 0) {
@@ -142,19 +156,76 @@ Page({
         this.setData({ darkMode: app.getDarkMode() });
     },
 
-    // --- Mock Role Switching for Development --- //
-    showRoleSwitcher() {
-        wx.showActionSheet({
-            itemList: ['切换为 普通用户 (User)', '切换为 门店店长 (Manager)', '切换为 配送员 (Rider)'],
+    // ========== 员工邀请码绑定 ========== //
+    staffBind() {
+        wx.showModal({
+            title: '员工绑定',
+            content: '请输入邀请码',
+            editable: true,
+            placeholderText: '输入店长或骑手邀请码',
             success: (res) => {
-                let newRole = 'user';
-                if (res.tapIndex === 1) newRole = 'manager';
-                else if (res.tapIndex === 2) newRole = 'rider';
+                if (!res.confirm || !res.content) return;
+                const code = res.content.trim();
 
-                wx.setStorageSync('userRole', newRole);
-                app.globalData.role = newRole;
-                this.setData({ role: newRole });
-                wx.showToast({ title: `已切换为${newRole}`, icon: 'none' });
+                // 第二步：输入姓名
+                wx.showModal({
+                    title: '填写信息',
+                    content: '请输入您的姓名',
+                    editable: true,
+                    placeholderText: '如：王师傅',
+                    success: (res2) => {
+                        if (!res2.confirm || !res2.content) return;
+                        const name = res2.content.trim();
+
+                        // 第三步：输入手机号
+                        wx.showModal({
+                            title: '填写信息',
+                            content: '请输入您的手机号',
+                            editable: true,
+                            placeholderText: '如：13800138000',
+                            success: (res3) => {
+                                if (!res3.confirm || !res3.content) return;
+                                const phone = res3.content.trim();
+
+                                // 调用云函数绑定
+                                wx.showLoading({ title: '绑定中...' });
+                                wx.cloud.callFunction({
+                                    name: 'bindStaff',
+                                    data: { code, name, phone },
+                                    success: (cfRes) => {
+                                        wx.hideLoading();
+                                        const result = cfRes.result;
+                                        if (result && result.success) {
+                                            wx.showToast({ title: '绑定成功！身份：' + result.role, icon: 'success', duration: 2000 });
+                                            // 重新登录刷新角色
+                                            app.doLogin();
+                                            setTimeout(() => {
+                                                app.onAuthReady((authResult) => {
+                                                    this.setData({
+                                                        role: authResult.role,
+                                                        staffInfo: authResult.staffInfo,
+                                                        authLoading: false
+                                                    });
+                                                });
+                                            }, 1500);
+                                        } else {
+                                            wx.showModal({
+                                                title: '绑定失败',
+                                                content: result ? result.error : '未知错误',
+                                                showCancel: false
+                                            });
+                                        }
+                                    },
+                                    fail: (err) => {
+                                        wx.hideLoading();
+                                        wx.showToast({ title: '网络异常', icon: 'none' });
+                                        console.error('bindStaff 调用失败', err);
+                                    }
+                                });
+                            }
+                        });
+                    }
+                });
             }
         });
     }

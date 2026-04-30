@@ -1,6 +1,5 @@
 <!--pages/cart/cart.wxml — 购物车-->
 <view class="page-cart {{darkMode ? 'dark' : ''}}">
-  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{cartItems.length === 0}}">
     <text class="empty-icon">🛒</text>

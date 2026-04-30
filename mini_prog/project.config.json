@@ -50,6 +50,7 @@
   },
   "libVersion": "3.3.4",
   "appid": "wxcdfc4c13f256dc42",
+  "cloudfunctionRoot": "cloudfunctions/",
   "projectname": "huayuan-water",
   "simulatorPluginLibVersion": {}
 }

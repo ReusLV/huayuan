@@ -7,9 +7,22 @@
     <view class="tab-item {{currentTab === 'delivering' ? 'active' : ''}}" bindtap="switchTab" data-tab="delivering">配送中</view>
   </view>
 
+  <view class="search-filter-bar">
+    <view class="search-box">
+      <text class="icon">🔍</text>
+      <input type="text" placeholder="输入地址或手机号搜索..." bindinput="onSearchInput" value="{{searchQuery}}" class="search-input" />
+    </view>
+    <picker mode="date" bindchange="onDateChange" value="{{searchDate}}">
+      <view class="date-picker-box {{searchDate ? 'active' : ''}}">
+        <text>📅 {{searchDate || '选择日期'}}</text>
+        <text class="clear-icon" wx:if="{{searchDate}}" catchtap="clearDate">✖</text>
+      </view>
+    </picker>
+  </view>
+
   <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
     <text class="empty-icon">📝</text>
-    <text class="empty-text">暂无相关订单</text>
+    <text class="empty-text">未找到匹配的订单</text>
   </view>
 
   <!-- 订单列表 -->

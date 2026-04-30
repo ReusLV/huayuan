@@ -1,9 +1,7 @@
 <!--pages/index/index.wxml — 首页-->
 <view class="page-index {{darkMode ? 'dark' : ''}}">
-  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
-
   <!-- Store Location Header -->
-  <view class="store-header" bindtap="chooseStore">
+  <view class="store-header" bindtap="openMap">
     <view class="store-info-left">
       <text class="store-icon">📍</text>
       <view class="store-text">
@@ -12,13 +10,13 @@
       </view>
     </view>
     <view class="store-right">
-      <view class="store-nav" catchtap="navToStore">🗺️ 导航</view>
-      <view class="store-switch">切换 ＞</view>
+      <view class="store-nav" catchtap="openMap">🗺️ 导航</view>
     </view>
   </view>
 
   <!-- Hero Banner -->
   <view class="hero">
+    <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '浅色模式' : '深色模式'}}</view>
     <view class="hero-badge">始于1994年 · 30载品质见证</view>
     <view class="hero-title">喝好水，选华源</view>
     <view class="hero-subtitle">守护全家健康饮水</view>

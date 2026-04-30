@@ -1,13 +1,13 @@
 /* pages/rider/tasks/tasks.wxss */
 .page-rider-tasks {
   padding-bottom: 60rpx;
-  background-color: var(--bg-secondary);
+  background-color: #F5F7FA;
   min-height: 100vh;
 }
 
 /* Header */
 .rider-header {
-  background: var(--primary-color);
+  background: var(--water-blue);
   padding: 40rpx 32rpx;
   color: #fff;
   display: flex;
@@ -54,7 +54,7 @@
 .stat-num {
   font-size: 36rpx;
   font-weight: 800;
-  color: var(--primary-color);
+  color: var(--water-blue);
 }
 
 .text-success { color: #2ecc71; }
@@ -140,7 +140,7 @@
 
 .nav-btn {
   background: rgba(74, 144, 226, 0.1);
-  color: var(--primary-color);
+  color: var(--water-blue);
   padding: 12rpx 24rpx;
   border-radius: 30rpx;
   font-size: 24rpx;
@@ -244,7 +244,7 @@
 .task-footer-link {
   text-align: right;
   font-size: 24rpx;
-  color: var(--primary-color);
+  color: var(--water-blue);
   margin-top: 16rpx;
   font-weight: bold;
 }

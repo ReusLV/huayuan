@@ -6,6 +6,10 @@
       <text class="rider-status">🕒 护航中</text>
     </view>
     <view class="rider-stats">
+      <view class="stat-box {{currentTab === 'pool' ? 'active-stat' : ''}}" bindtap="switchTab" data-tab="pool">
+        <text class="stat-num text-warning">{{poolCount}}</text>
+        <text class="stat-lbl">抢单大厅</text>
+      </view>
       <view class="stat-box {{currentTab === 'delivering' ? 'active-stat' : ''}}" bindtap="switchTab" data-tab="delivering">
         <text class="stat-num">{{deliveringCount}}</text>
         <text class="stat-lbl">正在派送</text>
@@ -26,7 +30,7 @@
     <view class="banner-btn" bindtap="closeAlert">收到</view>
   </view>
 
-  <view class="section-title" style="padding: 0 32rpx;">{{currentTab === 'delivering' ? '任务单明细' : '今日已完成'}}</view>
+  <view class="section-title" style="padding: 0 32rpx;">{{currentTab === 'delivering' ? '任务单明细' : (currentTab === 'pool' ? '大厅待抢单' : '今日已完成')}}</view>
 
   <view class="empty-state" wx:if="{{tasks.length === 0}}">
     <text class="empty-icon">🛴</text>
@@ -63,12 +67,16 @@
         <text>备注：{{item.remark}}</text>
       </view>
 
+      <view class="task-actions" wx:if="{{item.status === 'pending_pool'}}" catchtap="stopBubble">
+        <button class="btn-primary mini-btn" catchtap="grabOrder" data-id="{{item.id}}">立即抢单</button>
+      </view>
+
       <view class="task-actions" wx:if="{{item.status === 'delivering'}}" catchtap="stopBubble">
         <button class="btn-outline mini-btn" catchtap="callCustomer" data-phone="{{item.address.phone}}">联系客户</button>
         <button class="btn-primary mini-btn" catchtap="completeTask" data-id="{{item.id}}">确认送达</button>
       </view>
       
-      <view class="task-footer-link" wx:else>
+      <view class="task-footer-link" wx:if="{{item.status === 'completed'}}">
         <text>查看订单明细 ＞</text>
       </view>
     </view>

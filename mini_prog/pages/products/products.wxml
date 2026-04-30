@@ -1,6 +1,5 @@
 <!--pages/products/products.wxml — 产品列表-->
 <view class="page-products {{darkMode ? 'dark' : ''}}">
-  <view class="dark-toggle" bindtap="toggleDark">{{darkMode ? '☀️' : '🌙'}}</view>
   <!-- 分类 Tab -->
   <view class="tab-bar">
     <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
@@ -14,12 +13,16 @@
   <view class="product-grid">
     <view class="product-item card" wx:for="{{filteredProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
       <view class="promo-tag" wx:if="{{item.promo}}">{{item.promo}}</view>
+      <view class="min-delivery-tag" wx:if="{{item.minDelivery}}">{{item.minDelivery}}桶起送</view>
       <image class="product-img" src="{{item.imageUrl}}" mode="aspectFill" />
       <view class="product-info">
         <text class="product-name">{{item.name}}</text>
         <text class="product-desc">{{item.desc}}</text>
         <view class="product-bottom">
-          <text class="price price-large">¥{{item.price}}</text>
+          <view class="price-row">
+            <text class="price price-large">¥{{item.price}}</text>
+            <text class="pickup-price" wx:if="{{item.pickupPrice != null}}">自提¥{{item.pickupPrice}}</text>
+          </view>
           <!-- 未加购：显示加号按钮 -->
           <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}" wx:if="{{!item.cartQty}}">+</view>
           <!-- 已加购：显示数量加减控件 -->

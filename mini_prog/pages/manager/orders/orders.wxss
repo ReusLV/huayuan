@@ -43,6 +43,69 @@
   border-radius: 4rpx;
 }
 
+/* Search Filter Bar */
+.search-filter-bar {
+  display: flex;
+  padding: 24rpx 32rpx;
+  background: var(--bg-primary);
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #f5f7fa;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  height: 64rpx;
+}
+
+.dark .search-box {
+  background: #2a2c31;
+}
+
+.search-box .icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  color: var(--text-muted);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.date-picker-box {
+  display: flex;
+  align-items: center;
+  background: #f5f7fa;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  height: 64rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.dark .date-picker-box {
+  background: #2a2c31;
+}
+
+.date-picker-box.active {
+  background: rgba(74, 144, 226, 0.1);
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.clear-icon {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
 /* List container */
 .orders-list {
   padding: 24rpx;

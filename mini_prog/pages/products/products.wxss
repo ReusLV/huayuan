@@ -36,6 +36,20 @@
   box-shadow: 0 4rpx 12rpx rgba(255,77,79,0.3);
 }
 
+.min-delivery-tag {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  background: #fa8c16;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  z-index: 5;
+  box-shadow: 0 4rpx 12rpx rgba(250,140,22,0.3);
+}
+
 .product-img {
   width: 100%;
   height: 260rpx;
@@ -76,6 +90,23 @@
 
 .product-bottom .price-large {
   font-size: 36rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.pickup-price {
+  font-size: 20rpx;
+  color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .add-btn {

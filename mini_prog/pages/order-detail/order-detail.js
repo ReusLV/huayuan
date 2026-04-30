@@ -19,16 +19,24 @@ Page({
     },
 
     onLoad(options) {
-        const id = parseInt(options.id);
-        const order = data.getOrderById(id);
-        if (order) {
+        const id = options.id;
+        wx.showLoading({ title: '加载中...' });
+        wx.cloud.database().collection('orders').doc(id).get().then(res => {
+            wx.hideLoading();
+            const order = res.data;
+            order.id = order._id; // map id
             const info = statusMap[order.status] || statusMap.pending;
             this.setData({
                 order,
                 statusIcon: info.icon,
                 statusDesc: info.desc
             });
-        }
+        }).catch(err => {
+            wx.hideLoading();
+            console.error('【云开发】获取订单详情失败', err);
+            wx.showToast({ title: '订单不存在', icon: 'error' });
+            setTimeout(() => { wx.navigateBack(); }, 1500);
+        });
     },
 
     onShow() {
@@ -56,11 +64,25 @@ Page({
             content: '确定要取消这个订单吗？',
             success: (res) => {
                 if (res.confirm) {
-                    data.cancelOrder(this.data.order.id);
-                    const order = data.getOrderById(this.data.order.id);
-                    const info = statusMap.cancelled;
-                    this.setData({ order, statusIcon: info.icon, statusDesc: info.desc });
-                    wx.showToast({ title: '已取消', icon: 'success' });
+                    wx.showLoading({ title: '取消中...' });
+                    wx.cloud.database().collection('orders').doc(this.data.order.id).update({
+                        data: {
+                            status: 'cancelled',
+                            statusText: '已取消'
+                        }
+                    }).then(() => {
+                        wx.hideLoading();
+                        const order = this.data.order;
+                        order.status = 'cancelled';
+                        order.statusText = '已取消';
+                        const info = statusMap.cancelled;
+                        this.setData({ order, statusIcon: info.icon, statusDesc: info.desc });
+                        wx.showToast({ title: '已取消', icon: 'success' });
+                    }).catch(err => {
+                        wx.hideLoading();
+                        console.error('【云开发】取消订单失败', err);
+                        wx.showToast({ title: '取消失败', icon: 'none' });
+                    });
                 }
             }
         });
@@ -70,20 +92,17 @@ Page({
         wx.showActionSheet({
             itemList: ['非常满意 (5星)', '满意 (4星)', '一般 (3星)', '不满意 (1星)'],
             success: (res) => {
-                wx.showToast({ title: '评价成功，感谢反馈', icon: 'success' });
-                // Mock update order local reviewed state
-                this.setData({
-                    'order.reviewed': true
+                wx.showLoading({ title: '提交中...' });
+                wx.cloud.database().collection('orders').doc(this.data.order.id).update({
+                    data: { reviewed: true }
+                }).then(() => {
+                    wx.hideLoading();
+                    wx.showToast({ title: '评价成功，感谢反馈', icon: 'success' });
+                    this.setData({ 'order.reviewed': true });
+                }).catch(() => {
+                    wx.hideLoading();
+                    wx.showToast({ title: '评价失败', icon: 'none' });
                 });
-
-                // Usually we'd update global store as well:
-                const allOrders = data.getOrders();
-                const matched = allOrders.find(o => o.id === this.data.order.id);
-                if (matched) {
-                    matched.reviewed = true;
-                    // Usually we'd call a saveOrders here, simulating the DB save
-                    wx.setStorageSync('orders', allOrders);
-                }
             }
         });
     }

@@ -44,6 +44,6 @@
   </view>
 
   <view class="bottom-bar safe-bottom">
-    <button class="btn-primary flex-1" bindtap="saveProduct">保存上架</button>
+    <button class="btn-primary flex-1" bindtap="saveProduct">{{editId ? '保存修改' : '保存上架'}}</button>
   </view>
 </view>

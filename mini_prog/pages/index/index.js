@@ -33,21 +33,13 @@ Page({
     },
 
     getStoreLocation() {
-        wx.getFuzzyLocation({
+        wx.getLocation({
             type: 'wgs84',
             success: (res) => {
                 const userLat = res.latitude;
                 const userLon = res.longitude;
                 let nearestStore = this.data.stores[0];
                 let minDistance = this.calculateDistance(userLat, userLon, nearestStore.latitude, nearestStore.longitude);
-
-                this.data.stores.forEach(store => {
-                    const dist = this.calculateDistance(userLat, userLon, store.latitude, store.longitude);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        nearestStore = store;
-                    }
-                });
 
                 this.setData({
                     currentStore: {
@@ -57,17 +49,30 @@ Page({
                     }
                 });
             },
-            fail: () => {
+            fail: (err) => {
+                console.error('模糊位置获取失败:', err);
+                const nearestStore = this.data.stores[0];
                 this.setData({
                     currentStore: {
-                        name: '华源水业总店',
-                        address: '鹤山市沙坪街道新升苑18号',
-                        distance: '定位失败'
+                        name: nearestStore.name,
+                        address: nearestStore.address,
+                        distance: '鹤山市内'
                     }
                 });
             }
         });
     },
+
+    openMap() {
+        wx.openLocation({
+            latitude: this.data.stores[0].latitude,
+            longitude: this.data.stores[0].longitude,
+            name: this.data.stores[0].name,
+            address: this.data.stores[0].address,
+            scale: 15
+        });
+    },
+
 
     calculateDistance(lat1, lon1, lat2, lon2) {
         // Haversine formula

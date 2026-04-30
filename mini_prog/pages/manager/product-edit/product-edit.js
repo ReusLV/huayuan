@@ -5,6 +5,7 @@ const data = require('../../../utils/data.js');
 Page({
     data: {
         darkMode: false,
+        editId: null,
         name: '',
         price: '',
         originalPrice: '',
@@ -18,8 +19,39 @@ Page({
         catIndex: 0
     },
 
-    onLoad() {
+    onLoad(options) {
         this.setData({ darkMode: app.getDarkMode() });
+        if (options && options.id) {
+            this.setData({ editId: options.id });
+            this.loadProductForEdit(options.id);
+            wx.setNavigationBarTitle({ title: '编辑商品' });
+        } else {
+            wx.setNavigationBarTitle({ title: '添加商品' });
+        }
+    },
+
+    loadProductForEdit(id) {
+        let allProds = wx.getStorageSync('manager_products') || [];
+        if (allProds.length === 0) {
+            allProds = data.products.map(p => ({ ...p, onSale: true }));
+        }
+        // 使用 == 以兼容字符串和数字类型的 id
+        const product = allProds.find(p => p.id == id);
+        if (product) {
+            let catIndex = 0;
+            if (product.category) {
+                const idx = this.data.categories.findIndex(c => c.id === product.category);
+                if (idx >= 0) catIndex = idx;
+            }
+            this.setData({
+                name: product.name || '',
+                price: product.price || '',
+                originalPrice: product.originalPrice || '',
+                volume: product.volume || '',
+                imageUrl: product.imageUrl || '',
+                catIndex: catIndex
+            });
+        }
     },
 
     onInput(e) {
@@ -43,7 +75,7 @@ Page({
     },
 
     saveProduct() {
-        const { name, price, originalPrice, volume, imageUrl, categories, catIndex } = this.data;
+        const { editId, name, price, originalPrice, volume, imageUrl, categories, catIndex } = this.data;
 
         if (!name || !price || !volume || !imageUrl) {
             wx.showToast({ title: '请完善商品必填信息', icon: 'none' });
@@ -55,32 +87,45 @@ Page({
         setTimeout(() => {
             wx.hideLoading();
 
-            // Build the new product object
-            const newProduct = {
-                id: 'p' + Date.now().toString(), // Mock unique ID
-                name,
-                price: parseFloat(price),
-                originalPrice: originalPrice ? parseFloat(originalPrice) : null,
-                volume,
-                category: categories[catIndex].id,
-                imageUrl,
-                sales: 0,
-                onSale: true, // Automatically list when created
-                desc: '新品上市，欢迎选购。'
-            };
-
-            // Grab existing products from storage
             let allProds = wx.getStorageSync('manager_products') || [];
             if (allProds.length === 0) {
-                // If storage is totally empty, initialize from raw data first 
                 allProds = data.products.map(p => ({ ...p, onSale: true }));
             }
 
-            // Unshift to put it at the top of the list
-            allProds.unshift(newProduct);
-            wx.setStorageSync('manager_products', allProds);
-
-            wx.showToast({ title: '添加成功', icon: 'success' });
+            if (editId) {
+                // 编辑现有商品
+                const idx = allProds.findIndex(p => p.id == editId);
+                if (idx >= 0) {
+                    allProds[idx] = {
+                        ...allProds[idx],
+                        name,
+                        price: parseFloat(price),
+                        originalPrice: originalPrice ? parseFloat(originalPrice) : null,
+                        volume,
+                        category: categories[catIndex].id,
+                        imageUrl
+                    };
+                }
+                wx.setStorageSync('manager_products', allProds);
+                wx.showToast({ title: '修改成功', icon: 'success' });
+            } else {
+                // 新增商品
+                const newProduct = {
+                    id: 'p' + Date.now().toString(),
+                    name,
+                    price: parseFloat(price),
+                    originalPrice: originalPrice ? parseFloat(originalPrice) : null,
+                    volume,
+                    category: categories[catIndex].id,
+                    imageUrl,
+                    sales: 0,
+                    onSale: true,
+                    desc: '新品上市，欢迎选购。'
+                };
+                allProds.unshift(newProduct);
+                wx.setStorageSync('manager_products', allProds);
+                wx.showToast({ title: '添加成功', icon: 'success' });
+            }
 
             setTimeout(() => {
                 wx.navigateBack();

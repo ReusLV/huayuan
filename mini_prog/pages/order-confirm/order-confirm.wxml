@@ -2,7 +2,7 @@
 <view class="page-order {{darkMode ? 'dark' : ''}}">
   <view class="order-header">
     <text class="order-title">📋 确认订单</text>
-    <text class="order-tip">{{payMethod === 'cod' ? '确认信息后提交，配送员上门时付款' : '请确认您的配送信息与订单项'}}</text>
+    <text class="order-tip">确认信息后提交，配送员上门时付款</text>
   </view>
 
   <!-- 配送/自提 切换 -->
@@ -72,7 +72,7 @@
       <view class="order-item-info">
         <text class="order-item-name">{{item.name}}</text>
         <view class="order-item-bottom">
-          <text class="price">¥{{item.price}}</text>
+          <text class="price">¥{{item.displayPrice}}</text>
           <text class="order-qty">×{{item.quantity}}</text>
         </view>
       </view>
@@ -112,15 +112,11 @@
 
     <view class="divider"></view>
     
-    <!-- 付款方式选择 (直接切换) -->
+    <!-- 付款方式 (仅货到付款) -->
     <view class="payment-selector-wrap">
       <text class="section-label">付款方式</text>
       <view class="payment-chips">
-        <view class="pay-chip {{payMethod === 'wxpay' ? 'active' : ''}}" bindtap="selectPayment" data-id="wxpay">
-          <text class="chip-icon">💳</text>
-          <text>微信支付</text>
-        </view>
-        <view class="pay-chip {{payMethod === 'cod' ? 'active' : ''}}" bindtap="selectPayment" data-id="cod">
+        <view class="pay-chip active">
           <text class="chip-icon">💰</text>
           <text>货到付款</text>
         </view>
@@ -148,7 +144,7 @@
       <text class="bar-label">合计：</text>
       <text class="price price-large">¥{{totalPrice}}</text>
     </view>
-    <button class="btn-primary bar-btn" bindtap="submitOrder">{{payMethod === 'wxpay' ? '去支付' : '提交订单'}}</button>
+    <button class="btn-primary bar-btn" bindtap="submitOrder">提交订单</button>
   </view>
 
   <view style="height: 160rpx;"></view>

@@ -55,6 +55,11 @@ Page({
         });
     },
 
+    goEditProduct(e) {
+        const id = e.currentTarget.dataset.id;
+        wx.navigateTo({ url: `/pages/manager/product-edit/product-edit?id=${id}` });
+    },
+
     goAddProduct() {
         wx.navigateTo({ url: '/pages/manager/product-edit/product-edit' });
     }

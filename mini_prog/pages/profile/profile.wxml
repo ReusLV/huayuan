@@ -3,7 +3,7 @@
 
   <!-- 用户头部 -->
   <view class="profile-header">
-    <image class="profile-avatar-img" src="{{userInfo ? userInfo.avatarUrl : 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'}}" mode="aspectFill" bindtap="showRoleSwitcher"></image>
+    <image class="profile-avatar-img" src="{{userInfo ? userInfo.avatarUrl : 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'}}" mode="aspectFill"></image>
     
     <view class="profile-info" wx:if="{{!userInfo}}">
       <view class="login-btn-container">
@@ -14,10 +14,7 @@
     
     <view class="profile-info" wx:else>
       <text class="profile-name">{{userInfo.nickName}} <text wx:if="{{role === 'manager'}}" style="font-size: 24rpx; color: #f1c40f; font-weight: bold; margin-left:10rpx;">[店长]</text><text wx:if="{{role === 'rider'}}" style="font-size: 24rpx; color: #2ecc71; font-weight: bold; margin-left:10rpx;">[配送员]</text></text>
-      <view class="phone-container">
-        <button wx:if="{{!userPhone}}" class="bind-phone-btn" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" size="mini">绑定手机号</button>
-        <text wx:else class="profile-slogan">已绑定: {{userPhone}}</text>
-      </view>
+      <text class="profile-slogan">欢迎使用华源水业</text>
     </view>
   </view>
 
@@ -52,6 +49,10 @@
     <view class="menu-item" bindtap="goFeedback">
       <text class="menu-icon">📝</text>
       <text class="menu-label">建议反馈</text>
+    </view>
+    <view class="menu-item" bindtap="staffBind" wx:if="{{role === 'user'}}">
+      <text class="menu-icon">🔑</text>
+      <text class="menu-label">员工绑定</text>
     </view>
   </view>
 
